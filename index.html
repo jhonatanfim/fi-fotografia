@@ -1,181 +1,264 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>FI Fotografia | Tu fotografía</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>FI Fotografia | Tu fotografía</title>
 
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-body {
-  background: #080808;
-  color: #f5f5f5;
-  font-family: Arial, Helvetica, sans-serif;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #080808;
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
 
-header {
-  text-align: center;
-  padding: 35px 15px 25px;
-  border-bottom: 1px solid #242424;
-}
+    header {
+      width: 100%;
+      padding: 35px 20px 25px;
+      text-align: center;
+      border-bottom: 1px solid #242424;
+    }
 
-.logo {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  letter-spacing: 3px;
-  font-weight: normal;
-}
+    .brand {
+      font-size: 27px;
+      letter-spacing: 5px;
+      font-weight: 300;
+    }
 
-.subtitle {
-  margin-top: 9px;
-  color: #999;
-  font-size: 10px;
-  letter-spacing: 4px;
-}
+    .subtitle {
+      margin-top: 9px;
+      color: #888;
+      font-size: 10px;
+      letter-spacing: 4px;
+    }
 
-main {
-  width: 100%;
-  max-width: 750px;
-  margin: auto;
-  padding: 45px 20px;
-  text-align: center;
-}
+    main {
+      width: 100%;
+      max-width: 760px;
+      padding: 55px 22px 45px;
+      text-align: center;
+    }
 
-h1 {
-  font-family: Georgia, serif;
-  font-size: 27px;
-  font-weight: normal;
-  margin-bottom: 12px;
-}
+    h1 {
+      font-size: 25px;
+      font-weight: 400;
+      margin: 0 0 12px;
+    }
 
-.description {
-  color: #aaa;
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 30px;
-}
+    .description {
+      color: #999;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
 
-.photo-container {
-  background: #151515;
-  border: 1px solid #292929;
-  padding: 10px;
-  min-height: 220px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+    #photoFrame {
+      width: 100%;
+      min-height: 180px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111;
+      border: 1px solid #292929;
+      padding: 10px;
+    }
 
-#photo {
-  display: none;
-  width: 100%;
-  height: auto;
-  max-height: 75vh;
-  object-fit: contain;
-}
+    #photo {
+      display: none;
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+    }
 
-#message {
-  color: #888;
-  font-size: 13px;
-  line-height: 1.6;
-  padding: 35px 15px;
-}
+    #status {
+      color: #aaa;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 25px 0;
+    }
 
-.download {
-  display: inline-block;
-  margin-top: 28px;
-  padding: 16px 30px;
-  background: #f2f0eb;
-  color: #111;
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  border: none;
-  cursor: pointer;
-  transition: .2s;
-}
+    #downloadButton {
+      display: none;
+      margin: 25px auto 0;
+      padding: 16px 28px;
+      background: #f0f0f0;
+      color: #111;
+      border: none;
+      font-size: 12px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: background .2s;
+    }
 
-.download:hover {
-  background: #d5d0c5;
-}
+    #downloadButton:hover {
+      background: #ccc;
+    }
 
-footer {
-  text-align: center;
-  padding: 25px 15px;
-  border-top: 1px solid #242424;
-  color: #777;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
+    #downloadButton:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
 
-</style>
+    footer {
+      margin-top: auto;
+      padding: 25px 15px;
+      color: #666;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">FI Fotografia</div>
-  <div class="subtitle">CAPTURANDO MOMENTOS</div>
-</header>
+  <header>
+    <div class="brand">FI FOTOGRAFIA</div>
+    <div class="subtitle">CAPTURANDO MOMENTOS</div>
+  </header>
 
-<main>
-  <h1>Tu fotografía está lista</h1>
+  <main>
+    <h1>Tu fotografía está lista</h1>
 
-  <p class="description">
-    Gracias por permitirnos ser parte de tus recuerdos.
-    Aquí puedes visualizar y descargar tu fotografía.
-  </p>
+    <p class="description">
+      Gracias por confiar en nosotros.<br>
+      Aquí puedes visualizar y descargar tu fotografía.
+    </p>
 
-  <div class="photo-container">
-    <img id="photo" alt="Fotografía de FI Fotografia">
-
-    <div id="message">
-      Tu fotografía aparecerá aquí cuando esté disponible.
+    <div id="photoFrame">
+      <img id="photo" alt="Fotografía entregada por FI Fotografia">
     </div>
-  </div>
 
-  <a id="download" class="download" href="#" download
-     style="display:none">
-    DESCARGAR FOTOGRAFÍA
-  </a>
-</main>
+    <p id="status">Preparando tu fotografía...</p>
 
-<footer>
-  FI Fotografia · Todos los derechos reservados
-</footer>
+    <button id="downloadButton">
+      DESCARGAR FOTOGRAFÍA
+    </button>
+  </main>
 
-<script>
-const params = new URLSearchParams(window.location.search);
-const photoUrl = params.get("foto");
+  <footer>
+    FI FOTOGRAFIA · GRACIAS POR TU PREFERENCIA
+  </footer>
 
-if (photoUrl) {
-  const photo = document.getElementById("photo");
-  const message = document.getElementById("message");
-  const download = document.getElementById("download");
+  <script>
+    const SUPABASE_URL =
+      "https://cufvkmvnoxlqoeygjzoq.supabase.co";
 
-  photo.src = photoUrl;
+    const SUPABASE_KEY =
+      "sb_publishable_XFw-l4YugKR2weZQHzLYuw_dgmNBy6O";
 
-  photo.onload = () => {
-    photo.style.display = "block";
-    message.style.display = "none";
-    download.href = photoUrl;
-    download.style.display = "inline-block";
-  };
+    const FUNCTION_URL =
+      SUPABASE_URL + "/functions/v1/entregar-fotografias";
 
-  photo.onerror = () => {
-    message.textContent = "No fue posible cargar la fotografía.";
-  };
-}
-</script>
+    const photo = document.getElementById("photo");
+    const status = document.getElementById("status");
+    const downloadButton = document.getElementById("downloadButton");
+
+    let photoUrl = null;
+
+    async function loadPhoto() {
+      const params = new URLSearchParams(window.location.search);
+      const token = params.get("foto");
+
+      if (!token) {
+        status.textContent =
+          "No se encontró el identificador de tu fotografía.";
+        return;
+      }
+
+      try {
+        const response = await fetch(FUNCTION_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_KEY
+          },
+          body: JSON.stringify({ token })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.url) {
+          throw new Error(
+            result.error || "No se pudo cargar la fotografía."
+          );
+        }
+
+        photoUrl = result.url;
+
+        photo.onload = () => {
+          status.textContent = "Tu fotografía está lista para descargar.";
+          downloadButton.style.display = "block";
+        };
+
+        photo.onerror = () => {
+          status.textContent =
+            "No fue posible visualizar la fotografía.";
+        };
+
+        photo.src = photoUrl;
+
+      } catch (error) {
+        console.error(error);
+        status.textContent =
+          error.message || "Ocurrió un error al cargar la fotografía.";
+      }
+    }
+
+    downloadButton.addEventListener("click", async () => {
+      if (!photoUrl) return;
+
+      downloadButton.disabled = true;
+      downloadButton.textContent = "PREPARANDO DESCARGA...";
+
+      try {
+        const response = await fetch(photoUrl);
+
+        if (!response.ok) {
+          throw new Error("No se pudo descargar la imagen.");
+        }
+
+        const blob = await response.blob();
+        const objectUrl = URL.createObjectURL(blob);
+
+        const contentType = blob.type || "";
+        let extension = ".jpg";
+
+        if (contentType.includes("png")) extension = ".png";
+        if (contentType.includes("webp")) extension = ".webp";
+        if (contentType.includes("jpeg")) extension = ".jpg";
+
+        const link = document.createElement("a");
+        link.href = objectUrl;
+        link.download = "FI-Fotografia" + extension;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(objectUrl);
+
+      } catch (error) {
+        console.error(error);
+        window.open(photoUrl, "_blank");
+      } finally {
+        downloadButton.disabled = false;
+        downloadButton.textContent = "DESCARGAR FOTOGRAFÍA";
+      }
+    });
+
+    loadPhoto();
+  </script>
 
 </body>
 </html>
