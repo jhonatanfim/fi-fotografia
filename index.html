@@ -196,10 +196,11 @@
 
         photoUrl = result.url;
 
-        photo.onload = () => {
-          status.textContent = "Tu fotografía está lista para descargar.";
-          downloadButton.style.display = "block";
-        };
+       photo.onload = () => {
+  photo.style.display = "block";
+  status.textContent = "Tu fotografía está lista para descargar.";
+  downloadButton.style.display = "block";
+};
 
         photo.onerror = () => {
           status.textContent =
