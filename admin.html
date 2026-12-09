@@ -15,228 +15,65 @@
   --text:#f5f5f5;
   --muted:#929292;
 }
-
 *{box-sizing:border-box}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-  min-height:100vh;
-}
-
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
 button,input{font:inherit}
 button{cursor:pointer;transition:background .2s,border .2s,opacity .2s}
 button:disabled{opacity:.5;cursor:wait}
-
-/* LOGIN */
-
-#loginPanel{
-  width:min(420px,92%);
-  margin:12vh auto;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:32px;
-}
-
+#loginPanel{width:min(420px,92%);margin:12vh auto;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:32px}
 .login-brand{text-align:center;margin-bottom:30px}
 .login-brand h1{font-size:29px;letter-spacing:7px;margin:0 0 10px}
 .login-brand p{color:var(--muted);font-size:10px;letter-spacing:4px;margin:0}
 .login-caption{color:var(--muted);font-size:13px;margin-bottom:22px}
-
-input{
-  width:100%;
-  padding:14px;
-  margin:8px 0;
-  background:#101010;
-  border:1px solid #414141;
-  border-radius:7px;
-  color:white;
-  outline:none;
-}
-
+input{width:100%;padding:14px;margin:8px 0;background:#101010;border:1px solid #414141;border-radius:7px;color:white;outline:none}
 input:focus{border-color:#aaa}
 input[type=file]{padding:12px}
-
-#loginStatus,#status,#socialStatus{
-  color:#bbb;
-  font-size:13px;
-  line-height:1.6;
-  margin-top:14px;
-  white-space:pre-wrap;
-}
-
-/* LAYOUT */
-
+#loginStatus,#status,#socialStatus{color:#bbb;font-size:13px;line-height:1.6;margin-top:14px;white-space:pre-wrap}
 #dashboard{display:none}
-
-.app{
-  min-height:100vh;
-  display:grid;
-  grid-template-columns:245px minmax(0,1fr);
-}
-
-.sidebar{
-  background:#151515;
-  border-right:1px solid var(--border);
-  min-height:100vh;
-  padding:27px 17px;
-  display:flex;
-  flex-direction:column;
-}
-
+.app{min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr)}
+.sidebar{background:#151515;border-right:1px solid var(--border);min-height:100vh;padding:27px 17px;display:flex;flex-direction:column}
 .brand{padding:5px 12px 30px}
 .brand h1{font-size:23px;letter-spacing:5px;margin:0 0 8px}
 .brand p{font-size:9px;color:var(--muted);letter-spacing:3px;margin:0}
-
-.nav-label{
-  color:#777;
-  font-size:10px;
-  letter-spacing:2px;
-  padding:15px 12px 9px;
-}
-
-.nav-button{
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:13px 12px;
-  margin:3px 0;
-  border:1px solid transparent;
-  border-radius:7px;
-  background:transparent;
-  color:#aaa;
-  text-align:left;
-  font-size:13px;
-}
-
+.nav-label{color:#777;font-size:10px;letter-spacing:2px;padding:15px 12px 9px}
+.nav-button{width:100%;display:flex;align-items:center;gap:12px;padding:13px 12px;margin:3px 0;border:1px solid transparent;border-radius:7px;background:transparent;color:#aaa;text-align:left;font-size:13px}
 .nav-button:hover{background:#202020;color:white}
 .nav-button.active{background:#292929;color:white;border-color:#3b3b3b}
 .nav-icon{width:20px;text-align:center;font-size:16px}
-
 .sidebar-bottom{margin-top:auto;padding-top:25px}
-.sidebar-note{
-  border-top:1px solid var(--border);
-  padding:18px 12px 0;
-  color:#777;
-  font-size:11px;
-  line-height:1.6;
-}
-
+.sidebar-note{border-top:1px solid var(--border);padding:18px 12px 0;color:#777;font-size:11px;line-height:1.6}
 .main{min-width:0;padding:35px 4%}
-
-.topbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  padding-bottom:25px;
-  border-bottom:1px solid var(--border);
-  margin-bottom:30px;
-}
-
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;padding-bottom:25px;border-bottom:1px solid var(--border);margin-bottom:30px}
 .topbar h2{margin:0;font-size:23px;font-weight:500}
 .topbar p{margin:7px 0 0;color:var(--muted);font-size:12px}
 .topbar-brand{color:#aaa;font-size:11px;letter-spacing:2px}
-
-/* SECTIONS */
-
 .view{display:none}
 .view.active{display:block}
 .section-heading{margin-bottom:22px}
 .section-heading h3{font-size:19px;font-weight:500;margin:0 0 8px}
 .section-heading p{color:var(--muted);font-size:13px;margin:0}
-
-.panel{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:11px;
-  padding:24px;
-  margin-bottom:20px;
-}
-
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:24px;margin-bottom:20px}
 .panel h3{font-size:16px;font-weight:500;margin:0 0 10px}
 .small{color:var(--muted);font-size:12px;line-height:1.6}
-
-/* DASHBOARD */
-
-.stats-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:15px;
-  margin-bottom:22px;
-}
-
-.stat-card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:21px;
-  min-width:0;
-}
-
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:22px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:21px;min-width:0}
 .stat-label{color:var(--muted);font-size:12px;margin-bottom:17px}
 .stat-number{font-size:32px;font-weight:500;letter-spacing:1px}
 .stat-description{color:#777;font-size:11px;margin-top:8px}
-
-.dashboard-grid{
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  gap:18px;
-}
-
-.quick-actions{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin-top:18px;
-}
-
-.action-card{
-  padding:18px;
-  background:#202020;
-  border:1px solid #383838;
-  border-radius:8px;
-  color:white;
-  text-align:left;
-  min-height:105px;
-  width:100%;
-}
-
+.dashboard-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.action-card{padding:18px;background:#202020;border:1px solid #383838;border-radius:8px;color:white;text-align:left;min-height:105px;width:100%}
 .action-card:hover{background:#292929;border-color:#666}
 .action-icon{display:block;font-size:21px;margin-bottom:13px}
 .action-title{display:block;font-size:13px;font-weight:bold}
 .action-description{display:block;color:#888;font-size:11px;margin-top:6px;line-height:1.4}
-
 .recent-list{margin-top:12px}
-.recent-item{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  padding:13px 0;
-  border-top:1px solid #303030;
-  font-size:12px;
-}
+.recent-item{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid #303030;font-size:12px}
 .recent-item:first-child{border-top:0}
 .recent-name{color:#eee;font-weight:bold}
 .recent-date{color:#888;text-align:right;font-size:11px}
 .empty-history{color:#888;font-size:13px;padding:17px 0}
-
-/* BUTTONS */
-
-.primary-button,.secondary,.ipad-button,.clear-button,
-.delete-button,.edit-button,.logout-button{
-  width:100%;
-  padding:13px;
-  margin-top:12px;
-  border-radius:6px;
-  font-weight:bold;
-  font-size:12px;
-}
-
+.primary-button,.secondary,.ipad-button,.clear-button,.delete-button,.edit-button,.logout-button{width:100%;padding:13px;margin-top:12px;border-radius:6px;font-weight:bold;font-size:12px}
 .primary-button{background:#ededed;color:#111;border:1px solid #eee}
 .primary-button:hover{background:white}
 .secondary{background:#292929;color:white;border:1px solid #444}
@@ -245,59 +82,18 @@ input[type=file]{padding:12px}
 .clear-button{background:#292929;color:#fff;border:1px solid #555}
 .delete-button{background:#401d1d;color:#fff;border:1px solid #814040}
 .edit-button{background:#263746;color:#fff;border:1px solid #49677f}
-
-.logout-button{
-  padding:12px;
-  border:1px solid #444;
-  background:#202020;
-  color:#ccc;
-}
+.logout-button{padding:12px;border:1px solid #444;background:#202020;color:#ccc}
 .logout-button:hover{background:#333;color:white}
-
-/* DELIVERY */
-
 #result{display:none;text-align:center;margin-top:20px}
 #deliveryLink{color:#ddd;word-break:break-all;font-size:12px}
-#qr{
-  display:block;
-  width:200px;
-  height:200px;
-  background:white;
-  padding:8px;
-  margin:20px auto;
-}
+#qr{display:block;width:200px;height:200px;background:white;padding:8px;margin:20px auto}
 .form-divider{height:1px;background:#303030;margin:20px 0}
-
-/* HISTORIAL Y BUSCADOR */
-
-.history-toolbar{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
-  gap:10px;
-  align-items:center;
-  width:100%;
-}
-
-.history-toolbar input{
-  display:block;
-  width:100%;
-  min-width:0;
-  margin:8px 0;
-}
-
-.history-toolbar button{
-  width:auto;
-  min-width:110px;
-}
-
-#historyCount{
-  color:#999;
-  font-size:12px;
-  margin:10px 0 15px;
-}
+.history-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%}
+.history-toolbar input{display:block;width:100%;min-width:0;margin:8px 0}
+.history-toolbar button{width:auto;min-width:110px}
+#historyCount{color:#999;font-size:12px;margin:10px 0 15px}
 
 /* TARJETAS DE ENTREGAS */
-
 .delivery{
   display:grid;
   grid-template-columns:160px minmax(0,1fr);
@@ -306,200 +102,78 @@ input[type=file]{padding:12px}
     "preview count"
     "preview date"
     "preview link"
-    "edit edit"
-    "copy ipad"
-    "download download"
-    "delete delete";
+    "actions actions";
   gap:7px 18px;
   padding:20px 0;
   border-top:1px solid #333;
   align-items:center;
 }
-
 .delivery:first-child{border-top:0}
-
-.delivery-preview{
-  grid-area:preview;
-  width:100%;
-  height:125px;
-  background:#111;
-  border:1px solid #383838;
-  border-radius:9px;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#888;
-  font-size:11px;
-}
-
-.delivery-preview img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.delivery-preview.no-preview{
-  background:#202020;
-  color:#888;
-}
-
-.delivery strong{
-  grid-area:name;
-  font-size:15px;
-  align-self:end;
-}
-
-.delivery .client-count{
-  grid-area:count;
-  color:#aaa;
-  font-size:11px;
-}
-
-.delivery .date{
-  grid-area:date;
-  color:#888;
-  font-size:11px;
-}
-
-.delivery a{
-  grid-area:link;
-  color:#ccc;
-  word-break:break-all;
-  font-size:12px;
-}
-
-.delivery button{
-  width:100%;
-  max-width:none;
-  margin:0;
-}
-
-.delivery button:nth-of-type(1){grid-area:edit}
-.delivery button:nth-of-type(2){grid-area:copy}
-.delivery button:nth-of-type(3){grid-area:ipad}
-.delivery button:nth-of-type(4){grid-area:download}
-.delivery button:nth-of-type(5){grid-area:delete}
+.delivery-preview{grid-area:preview;width:100%;height:125px;background:#111;border:1px solid #383838;border-radius:9px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#888;font-size:11px}
+.delivery-preview img{display:block;width:100%;height:100%;object-fit:cover}
+.delivery-preview.no-preview{background:#202020;color:#888}
+.delivery strong{grid-area:name;font-size:15px;align-self:end}
+.delivery .client-count{grid-area:count;color:#aaa;font-size:11px}
+.delivery .date{grid-area:date;color:#888;font-size:11px}
+.delivery a{grid-area:link;color:#ccc;word-break:break-all;font-size:12px}
+.delivery-actions{grid-area:actions;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.delivery-actions button{width:100%;min-width:0;max-width:none;margin:0}
+.delivery-actions button:nth-child(1),
+.delivery-actions button:nth-child(4),
+.delivery-actions button:nth-child(5){grid-column:1/-1}
 
 /* REDES SOCIALES */
-
 .social-field{margin-top:20px}
-.social-field label{
-  display:block;
-  color:#ddd;
-  font-size:13px;
-  margin-bottom:5px;
-}
+.social-field label{display:block;color:#ddd;font-size:13px;margin-bottom:5px}
 .social-field input{margin:5px 0 0}
 .social-help{color:#888;font-size:11px;line-height:1.5;margin-top:5px}
-.social-preview{
-  margin-top:22px;
-  padding:17px;
-  background:#202020;
-  border:1px solid #383838;
-  border-radius:8px;
-}
+.social-preview{margin-top:22px;padding:17px;background:#202020;border:1px solid #383838;border-radius:8px}
 .social-preview p{margin:0 0 12px;color:#aaa;font-size:12px}
-.social-preview a{
-  display:inline-block;
-  color:#eee;
-  text-decoration:none;
-  border:1px solid #555;
-  border-radius:6px;
-  padding:9px 12px;
-  margin:3px 5px 3px 0;
-  font-size:12px;
-}
-
-/* RESPONSIVE */
-
+.social-preview a{display:inline-block;color:#eee;text-decoration:none;border:1px solid #555;border-radius:6px;padding:9px 12px;margin:3px 5px 3px 0;font-size:12px}
 @media(max-width:900px){
   .app{grid-template-columns:205px minmax(0,1fr)}
   .main{padding:28px 3%}
   .dashboard-grid{grid-template-columns:1fr}
 }
-
 @media(max-width:650px){
   .app{display:block}
-
-  .sidebar{
-    min-height:auto;
-    padding:15px 14px 10px;
-    border-right:0;
-    border-bottom:1px solid var(--border);
-  }
-
+  .sidebar{min-height:auto;padding:15px 14px 10px;border-right:0;border-bottom:1px solid var(--border)}
   .brand{padding:5px 5px 15px}
   .brand h1{font-size:20px}
   .nav-label{display:none}
-
   .sidebar-bottom{display:block;margin-top:10px;padding-top:8px}
   .sidebar-note{display:none}
-
-  .nav-list{
-    display:flex;
-    gap:6px;
-    overflow-x:auto;
-    padding-bottom:4px;
-  }
-
-  .nav-button{
-    flex:0 0 auto;
-    width:auto;
-    padding:11px;
-    font-size:11px;
-    white-space:nowrap;
-  }
-
+  .nav-list{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+  .nav-button{flex:0 0 auto;width:auto;padding:11px;font-size:11px;white-space:nowrap}
   .nav-icon{width:auto}
   .main{padding:24px 4%}
   .topbar{margin-bottom:22px}
   .topbar h2{font-size:19px}
   .topbar-brand{display:none}
-
   .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .stat-card{padding:16px}
   .stat-number{font-size:27px}
   .panel{padding:18px}
   .quick-actions{grid-template-columns:1fr 1fr}
-
   .history-toolbar{grid-template-columns:1fr}
   .history-toolbar input{width:100%}
   .history-toolbar button{width:100%;margin-top:0}
-
-  .delivery{
-    grid-template-columns:115px minmax(0,1fr);
-    gap:7px 12px;
-    padding:17px 0;
-  }
-
+  .delivery{grid-template-columns:115px minmax(0,1fr);gap:7px 12px;padding:17px 0}
   .delivery-preview{height:110px}
   .delivery strong{font-size:13px}
   .delivery button{padding:12px}
 }
-
 @media(max-width:380px){
   .quick-actions{grid-template-columns:1fr}
   .stats-grid{grid-template-columns:1fr 1fr}
-
-  .delivery{
-    grid-template-columns:95px minmax(0,1fr);
-    gap:6px 9px;
-  }
-
+  .delivery{grid-template-columns:95px minmax(0,1fr);gap:6px 9px}
   .delivery-preview{height:95px}
 }
 </style>
 </head>
-
 <body>
-
 <section id="loginPanel">
-  <div class="login-brand">
-    <h1>FI</h1>
-    <p>FOTOGRAFÍA</p>
-  </div>
+  <div class="login-brand"><h1>FI</h1><p>FOTOGRAFÍA</p></div>
   <p class="login-caption">Acceso de administrador</p>
   <input id="email" type="email" placeholder="Correo electrónico" autocomplete="username">
   <input id="password" type="password" placeholder="Contraseña" autocomplete="current-password">
@@ -509,119 +183,57 @@ input[type=file]{padding:12px}
 
 <section id="dashboard">
 <div class="app">
-
   <aside class="sidebar">
-    <div class="brand">
-      <h1>FI</h1>
-      <p>FOTOGRAFÍA</p>
-    </div>
-
+    <div class="brand"><h1>FI</h1><p>FOTOGRAFÍA</p></div>
     <div class="nav-label">MENÚ PRINCIPAL</div>
-
     <nav class="nav-list">
       <button class="nav-button active" data-view="home"><span class="nav-icon">⌂</span> Inicio</button>
       <button class="nav-button" data-view="new"><span class="nav-icon">＋</span> Nueva entrega</button>
       <button class="nav-button" data-view="history"><span class="nav-icon">▤</span> Entregas</button>
       <button class="nav-button" data-view="social"><span class="nav-icon">◎</span> Redes sociales</button>
     </nav>
-
     <div class="sidebar-bottom">
-      <div class="sidebar-note">
-        FI FOTOGRAFÍA<br>
-        CAPTURANDO MOMENTOS
-      </div>
+      <div class="sidebar-note">FI FOTOGRAFÍA<br>CAPTURANDO MOMENTOS</div>
       <button class="logout-button" id="logoutButton">Cerrar sesión</button>
     </div>
   </aside>
 
   <main class="main">
     <header class="topbar">
-      <div>
-        <h2 id="pageTitle">Inicio</h2>
-        <p id="pageSubtitle">Resumen general de FI Fotografía</p>
-      </div>
+      <div><h2 id="pageTitle">Inicio</h2><p id="pageSubtitle">Resumen general de FI Fotografía</p></div>
       <div class="topbar-brand">FI / ADMINISTRACIÓN</div>
     </header>
 
-    <!-- INICIO -->
     <section class="view active" id="homeView">
-      <div class="section-heading">
-        <h3>Panel general</h3>
-        <p>Resumen de la actividad de tu estudio.</p>
-      </div>
-
+      <div class="section-heading"><h3>Panel general</h3><p>Resumen de la actividad de tu estudio.</p></div>
       <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">ENTREGAS TOTALES</div>
-          <div class="stat-number" id="totalDeliveries">—</div>
-          <div class="stat-description">Fotografías registradas</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">CLIENTES</div>
-          <div class="stat-number" id="totalClients">—</div>
-          <div class="stat-description">Nombres registrados</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">ENTREGAS DE HOY</div>
-          <div class="stat-number" id="todayDeliveries">—</div>
-          <div class="stat-description">Registradas durante el día</div>
-        </div>
+        <div class="stat-card"><div class="stat-label">ENTREGAS TOTALES</div><div class="stat-number" id="totalDeliveries">—</div><div class="stat-description">Fotografías registradas</div></div>
+        <div class="stat-card"><div class="stat-label">CLIENTES</div><div class="stat-number" id="totalClients">—</div><div class="stat-description">Nombres registrados</div></div>
+        <div class="stat-card"><div class="stat-label">ENTREGAS DE HOY</div><div class="stat-number" id="todayDeliveries">—</div><div class="stat-description">Registradas durante el día</div></div>
       </div>
-
       <div class="dashboard-grid">
         <div class="panel">
-          <h3>Accesos rápidos</h3>
-          <p class="small">Accede directamente a las herramientas principales.</p>
+          <h3>Accesos rápidos</h3><p class="small">Accede directamente a las herramientas principales.</p>
           <div class="quick-actions">
-            <button class="action-card" data-go="new">
-              <span class="action-icon">＋</span>
-              <span class="action-title">Nueva entrega</span>
-              <span class="action-description">Subir una fotografía y generar QR.</span>
-            </button>
-            <button class="action-card" data-go="history">
-              <span class="action-icon">▤</span>
-              <span class="action-title">Ver entregas</span>
-              <span class="action-description">Consultar clientes y fotografías.</span>
-            </button>
-            <button class="action-card" id="clearIPadButton">
-              <span class="action-icon">▣</span>
-              <span class="action-title">Limpiar pantalla iPad</span>
-              <span class="action-description">Borrar el QR visible sin eliminar entregas.</span>
-            </button>
-            <button class="action-card" id="openIPadButton">
-              <span class="action-icon">↗</span>
-              <span class="action-title">Abrir pantalla iPad</span>
-              <span class="action-description">Abrir la pantalla de recepción en otra pestaña.</span>
-            </button>
-            <button class="action-card" data-go="history">
-              <span class="action-icon">⌕</span>
-              <span class="action-title">Buscar cliente</span>
-              <span class="action-description">Encontrar una entrega anterior.</span>
-            </button>
+            <button class="action-card" data-go="new"><span class="action-icon">＋</span><span class="action-title">Nueva entrega</span><span class="action-description">Subir una fotografía y generar QR.</span></button>
+            <button class="action-card" data-go="history"><span class="action-icon">▤</span><span class="action-title">Ver entregas</span><span class="action-description">Consultar clientes y fotografías.</span></button>
+            <button class="action-card" id="clearIPadButton"><span class="action-icon">▣</span><span class="action-title">Limpiar pantalla iPad</span><span class="action-description">Borrar el QR visible sin eliminar entregas.</span></button>
+            <button class="action-card" id="openIPadButton"><span class="action-icon">↗</span><span class="action-title">Abrir pantalla iPad</span><span class="action-description">Abrir la pantalla de recepción en otra pestaña.</span></button>
+            <button class="action-card" data-go="history"><span class="action-icon">⌕</span><span class="action-title">Buscar cliente</span><span class="action-description">Encontrar una entrega anterior.</span></button>
           </div>
         </div>
-
         <div class="panel">
-          <h3>Actividad reciente</h3>
-          <p class="small">Tus últimas entregas registradas.</p>
-          <div class="recent-list" id="recentList">
-            <div class="empty-history">Cargando actividad...</div>
-          </div>
+          <h3>Actividad reciente</h3><p class="small">Tus últimas entregas registradas.</p>
+          <div class="recent-list" id="recentList"><div class="empty-history">Cargando actividad...</div></div>
           <button class="secondary" data-go="history">Ver todas las entregas</button>
         </div>
       </div>
     </section>
 
-    <!-- NUEVA ENTREGA -->
     <section class="view" id="newView">
-      <div class="section-heading">
-        <h3>Nueva entrega</h3>
-        <p>Registra una fotografía y crea el acceso individual para tu cliente.</p>
-      </div>
-
+      <div class="section-heading"><h3>Nueva entrega</h3><p>Registra una fotografía y crea el acceso individual para tu cliente.</p></div>
       <div class="panel">
-        <h3>Datos de la entrega</h3>
-        <p class="small">Ingresa el nombre del cliente y selecciona su fotografía.</p>
+        <h3>Datos de la entrega</h3><p class="small">Ingresa el nombre del cliente y selecciona su fotografía.</p>
         <div class="form-divider"></div>
         <label class="small" for="clientName">Nombre del cliente</label>
         <input id="clientName" type="text" placeholder="Nombre del cliente">
@@ -630,10 +242,8 @@ input[type=file]{padding:12px}
         <button class="primary-button" id="uploadButton">Subir fotografía y generar entrega</button>
         <div id="status"></div>
       </div>
-
       <div class="panel" id="result">
-        <h3>Entrega creada correctamente</h3>
-        <p class="small">Enlace individual del cliente:</p>
+        <h3>Entrega creada correctamente</h3><p class="small">Enlace individual del cliente:</p>
         <p><a id="deliveryLink" target="_blank" rel="noopener"></a></p>
         <img id="qr" alt="Código QR de la entrega">
         <button class="primary-button" id="copyButton">Copiar enlace</button>
@@ -641,12 +251,8 @@ input[type=file]{padding:12px}
       </div>
     </section>
 
-    <!-- HISTORIAL -->
     <section class="view" id="historyView">
-      <div class="section-heading">
-        <h3>Entregas y clientes</h3>
-        <p>Consulta, organiza y administra tus fotografías entregadas.</p>
-      </div>
+      <div class="section-heading"><h3>Entregas y clientes</h3><p>Consulta, organiza y administra tus fotografías entregadas.</p></div>
       <div class="panel">
         <div class="history-toolbar">
           <input id="searchHistory" type="search" placeholder="Buscar por nombre del cliente..." autocomplete="off">
@@ -657,38 +263,28 @@ input[type=file]{padding:12px}
       </div>
     </section>
 
-    <!-- REDES SOCIALES -->
     <section class="view" id="socialView">
-      <div class="section-heading">
-        <h3>Redes sociales</h3>
-        <p>Administra los enlaces que aparecen en la página de entrega de tus clientes.</p>
-      </div>
-
+      <div class="section-heading"><h3>Redes sociales</h3><p>Administra los enlaces que aparecen en la página de entrega de tus clientes.</p></div>
       <div class="panel">
         <h3>Enlaces de FI Fotografía</h3>
         <p class="small">Los cambios se reflejarán en la página pública cuando terminemos de conectar esa página con esta configuración.</p>
-
         <div class="social-field">
           <label for="instagramUrl">Instagram</label>
           <input id="instagramUrl" type="url" placeholder="https://www.instagram.com/tu_cuenta/">
           <div class="social-help">Pega el enlace completo de tu perfil de Instagram.</div>
         </div>
-
         <div class="social-field">
           <label for="facebookUrl">Facebook</label>
           <input id="facebookUrl" type="url" placeholder="https://www.facebook.com/tu_pagina/">
           <div class="social-help">Pega el enlace de tu perfil o página de Facebook.</div>
         </div>
-
         <div class="social-field">
           <label for="whatsappNumber">WhatsApp</label>
           <input id="whatsappNumber" type="tel" inputmode="numeric" placeholder="528130784444">
           <div class="social-help">Escribe el número con código de país, solo números. Ejemplo: 528130784444.</div>
         </div>
-
         <button class="primary-button" id="saveSocialButton">Guardar cambios</button>
         <div id="socialStatus"></div>
-
         <div class="social-preview">
           <p>Vista previa de tus enlaces:</p>
           <a id="previewInstagram" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -697,22 +293,18 @@ input[type=file]{padding:12px}
         </div>
       </div>
     </section>
-
   </main>
 </div>
 </section>
 
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
 const SUPABASE_URL="https://cufvkmvnoxlqoeygjzoq.supabase.co";
 const SUPABASE_KEY="sb_publishable_XFw-l4YugKR2weZQHzLYuw_dgmNBy6O";
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
-
 const PHOTO_QR_URL="https://aozorpbscfcucpamxegp.supabase.co";
 const PHOTO_QR_KEY="sb_publishable_16FE4M-4AdfdD6iZc2Ra3g_hVrGOTsK";
 const photoQrDb=createClient(PHOTO_QR_URL,PHOTO_QR_KEY);
-
 const loginPanel=document.getElementById("loginPanel");
 const dashboard=document.getElementById("dashboard");
 const loginStatus=document.getElementById("loginStatus");
@@ -721,10 +313,7 @@ const result=document.getElementById("result");
 const historyList=document.getElementById("historyList");
 const historyCount=document.getElementById("historyCount");
 const searchHistory=document.getElementById("searchHistory");
-
 let historyData=[];
-
-/* NAVEGACIÓN */
 
 const viewInformation={
   home:{title:"Inicio",subtitle:"Resumen general de FI Fotografía"},
@@ -732,916 +321,357 @@ const viewInformation={
   history:{title:"Entregas y clientes",subtitle:"Administra tus fotografías y clientes"},
   social:{title:"Redes sociales",subtitle:"Administra los enlaces públicos de tu estudio"}
 };
-
 async function showView(view){
   if(!viewInformation[view])return;
-
   document.querySelectorAll(".view").forEach(section=>section.classList.remove("active"));
-  document.querySelectorAll(".nav-button").forEach(button=>{
-    button.classList.toggle("active",button.dataset.view===view);
-  });
-
+  document.querySelectorAll(".nav-button").forEach(button=>button.classList.toggle("active",button.dataset.view===view));
   document.getElementById(view+"View").classList.add("active");
   document.getElementById("pageTitle").textContent=viewInformation[view].title;
   document.getElementById("pageSubtitle").textContent=viewInformation[view].subtitle;
-
   if(view==="history")await loadHistory();
   if(view==="home" && historyData.length===0)await loadHistory();
   if(view==="social")await loadSocialSettings();
 }
-
-document.querySelectorAll("[data-view]").forEach(button=>{
-  button.addEventListener("click",()=>showView(button.dataset.view));
-});
-
-document.querySelectorAll("[data-go]").forEach(button=>{
-  button.addEventListener("click",()=>showView(button.dataset.go));
-});
-
-/* VERIFICAR ADMINISTRADOR */
+document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
+document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.go)));
 
 async function verifyAdmin(){
   const {data:{session}}=await supabase.auth.getSession();
-
-  if(!session){
-    loginPanel.style.display="block";
-    dashboard.style.display="none";
-    return false;
-  }
-
-  const {data,error}=await supabase
-    .from("administradores")
-    .select("user_id")
-    .eq("user_id",session.user.id)
-    .maybeSingle();
-
+  if(!session){loginPanel.style.display="block";dashboard.style.display="none";return false}
+  const {data,error}=await supabase.from("administradores").select("user_id").eq("user_id",session.user.id).maybeSingle();
   if(error || !data){
     await supabase.auth.signOut();
-    loginPanel.style.display="block";
-    dashboard.style.display="none";
+    loginPanel.style.display="block";dashboard.style.display="none";
     loginStatus.textContent="Esta cuenta no tiene autorización de administrador.";
     return false;
   }
-
-  loginPanel.style.display="none";
-  dashboard.style.display="block";
+  loginPanel.style.display="none";dashboard.style.display="block";
   return true;
 }
 
 /* CONFIGURACIÓN DE REDES SOCIALES */
-
 const instagramInput=document.getElementById("instagramUrl");
 const facebookInput=document.getElementById("facebookUrl");
 const whatsappInput=document.getElementById("whatsappNumber");
 const socialStatus=document.getElementById("socialStatus");
 const saveSocialButton=document.getElementById("saveSocialButton");
-
 function updateSocialPreview(){
   const instagram=instagramInput.value.trim();
   const facebook=facebookInput.value.trim();
   const whatsapp=whatsappInput.value.replace(/\D/g,"");
-
-  document.getElementById("previewInstagram").href=
-    instagram.startsWith("https://")?instagram:"#";
-
-  document.getElementById("previewFacebook").href=
-    facebook.startsWith("https://")?facebook:"#";
-
-  document.getElementById("previewWhatsapp").href=
-    whatsapp?"https://wa.me/"+whatsapp:"#";
+  document.getElementById("previewInstagram").href=instagram.startsWith("https://")?instagram:"#";
+  document.getElementById("previewFacebook").href=facebook.startsWith("https://")?facebook:"#";
+  document.getElementById("previewWhatsapp").href=whatsapp?"https://wa.me/"+whatsapp:"#";
 }
-
 instagramInput.addEventListener("input",updateSocialPreview);
 facebookInput.addEventListener("input",updateSocialPreview);
 whatsappInput.addEventListener("input",updateSocialPreview);
-
 async function loadSocialSettings(){
   socialStatus.textContent="Cargando configuración...";
-
   const authorized=await verifyAdmin();
   if(!authorized)return;
-
-  const {data,error}=await supabase
-    .from("redes_sociales")
-    .select("instagram_url,facebook_url,whatsapp_number")
-    .eq("id",1)
-    .maybeSingle();
-
-  if(error){
-    socialStatus.textContent="No se pudo cargar la configuración: "+error.message;
-    return;
-  }
-
-  if(!data){
-    socialStatus.textContent="No se encontró la configuración inicial en Supabase.";
-    return;
-  }
-
+  const {data,error}=await supabase.from("redes_sociales").select("instagram_url,facebook_url,whatsapp_number").eq("id",1).maybeSingle();
+  if(error){socialStatus.textContent="No se pudo cargar la configuración: "+error.message;return}
+  if(!data){socialStatus.textContent="No se encontró la configuración inicial en Supabase.";return}
   instagramInput.value=data.instagram_url || "";
   facebookInput.value=data.facebook_url || "";
   whatsappInput.value=data.whatsapp_number || "";
-
   updateSocialPreview();
   socialStatus.textContent="Configuración cargada correctamente.";
 }
-
 function validHttpsUrl(value){
   if(!value)return true;
-  try{
-    const url=new URL(value);
-    return url.protocol==="https:";
-  }catch{
-    return false;
-  }
+  try{const url=new URL(value);return url.protocol==="https:"}catch{return false}
 }
-
 saveSocialButton.addEventListener("click",async()=>{
   const instagram=instagramInput.value.trim();
   const facebook=facebookInput.value.trim();
   const whatsapp=whatsappInput.value.replace(/\D/g,"");
-
-  if(!validHttpsUrl(instagram)){
-    socialStatus.textContent="El enlace de Instagram debe comenzar con https://";
-    return;
-  }
-
-  if(!validHttpsUrl(facebook)){
-    socialStatus.textContent="El enlace de Facebook debe comenzar con https://";
-    return;
-  }
-
-  if(whatsapp && (whatsapp.length<10 || whatsapp.length>15)){
-    socialStatus.textContent="Revisa el número de WhatsApp. Debe incluir el código de país y tener entre 10 y 15 dígitos.";
-    return;
-  }
-
-  saveSocialButton.disabled=true;
-  saveSocialButton.textContent="Guardando...";
-  socialStatus.textContent="Verificando permisos...";
-
+  if(!validHttpsUrl(instagram)){socialStatus.textContent="El enlace de Instagram debe comenzar con https://";return}
+  if(!validHttpsUrl(facebook)){socialStatus.textContent="El enlace de Facebook debe comenzar con https://";return}
+  if(whatsapp && (whatsapp.length<10 || whatsapp.length>15)){socialStatus.textContent="Revisa el número de WhatsApp. Debe incluir el código de país y tener entre 10 y 15 dígitos.";return}
+  saveSocialButton.disabled=true;saveSocialButton.textContent="Guardando...";socialStatus.textContent="Verificando permisos...";
   try{
     const authorized=await verifyAdmin();
     if(!authorized)throw new Error("Tu sesión no está autorizada.");
-
-    const {data,error}=await supabase
-      .from("redes_sociales")
-      .update({
-        instagram_url:instagram || null,
-        facebook_url:facebook || null,
-        whatsapp_number:whatsapp || null,
-        updated_at:new Date().toISOString()
-      })
-      .eq("id",1)
-      .select("id")
-      .maybeSingle();
-
+    const {data,error}=await supabase.from("redes_sociales").update({
+      instagram_url:instagram || null,facebook_url:facebook || null,whatsapp_number:whatsapp || null,updated_at:new Date().toISOString()
+    }).eq("id",1).select("id").maybeSingle();
     if(error)throw error;
     if(!data)throw new Error("No se confirmó el guardado en Supabase.");
-
-    updateSocialPreview();
-    socialStatus.textContent="¡Cambios guardados correctamente!";
-  }catch(error){
-    socialStatus.textContent="No se pudieron guardar los cambios: "+error.message;
-  }finally{
-    saveSocialButton.disabled=false;
-    saveSocialButton.textContent="Guardar cambios";
-  }
+    updateSocialPreview();socialStatus.textContent="¡Cambios guardados correctamente!";
+  }catch(error){socialStatus.textContent="No se pudieron guardar los cambios: "+error.message}
+  finally{saveSocialButton.disabled=false;saveSocialButton.textContent="Guardar cambios"}
 });
 
-/* CREAR ENLACE INDIVIDUAL */
-
 function makeClientLink(token){
-  const url=new URL("./",window.location.href);
-  url.searchParams.set("foto",token);
-  return url.toString();
+  const url=new URL("./",window.location.href);url.searchParams.set("foto",token);return url.toString();
 }
-
-/* ENVIAR ENTREGA AL IPAD */
-
 async function sendToIPad(clientUrl,clientName,button=null){
-  if(button){
-    button.disabled=true;
-    button.textContent="Enviando al iPad...";
-  }
-
+  if(button){button.disabled=true;button.textContent="Enviando al iPad..."}
   try{
-    const {error}=await photoQrDb
-      .from("qr_display")
-      .upsert({
-        id:"current",
-        qr_url:clientUrl,
-        client_name:clientName || "Cliente",
-        updated_at:new Date().toISOString()
-      },{onConflict:"id"});
-
+    const {error}=await photoQrDb.from("qr_display").upsert({
+      id:"current",qr_url:clientUrl,client_name:clientName || "Cliente",updated_at:new Date().toISOString()
+    },{onConflict:"id"});
     if(error)throw error;
-
     if(button)button.textContent="¡Enviado al iPad!";
     return true;
   }catch(error){
-    if(button){
-      alert("No se pudo enviar al iPad: "+error.message);
-      button.textContent="Mostrar en iPad";
-    }else{
-      status.textContent="Entrega creada, pero no se pudo enviar al iPad: "+error.message;
-    }
+    if(button){alert("No se pudo enviar al iPad: "+error.message);button.textContent="Mostrar en iPad"}
+    else{status.textContent="Entrega creada, pero no se pudo enviar al iPad: "+error.message}
     return false;
-  }finally{
-    if(button)button.disabled=false;
-  }
+  }finally{if(button)button.disabled=false}
 }
-
-/* NORMALIZAR TEXTO */
-
 function normalizeText(text){
-  return String(text || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"")
-    .toLowerCase()
-    .trim();
+  return String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 }
-
-/* ESTADÍSTICAS */
-
 function renderDashboard(){
   const total=historyData.length;
-  const clients=new Set(historyData.map(item=>
-    normalizeText(item.nombre_cliente || "Sin nombre registrado")
-  ));
-
+  const clients=new Set(historyData.map(item=>normalizeText(item.nombre_cliente || "Sin nombre registrado")));
   const today=new Date();
-
   const todayCount=historyData.filter(item=>{
     if(!item.created_at)return false;
     const date=new Date(item.created_at);
-    return date.getFullYear()===today.getFullYear() &&
-      date.getMonth()===today.getMonth() &&
-      date.getDate()===today.getDate();
+    return date.getFullYear()===today.getFullYear() && date.getMonth()===today.getMonth() && date.getDate()===today.getDate();
   }).length;
-
   document.getElementById("totalDeliveries").textContent=total;
   document.getElementById("totalClients").textContent=clients.size;
   document.getElementById("todayDeliveries").textContent=todayCount;
-
-  const recentList=document.getElementById("recentList");
-  recentList.replaceChildren();
-
-  if(total===0){
-    recentList.innerHTML='<div class="empty-history">Todavía no hay entregas registradas.</div>';
-    return;
-  }
-
+  const recentList=document.getElementById("recentList");recentList.replaceChildren();
+  if(total===0){recentList.innerHTML='<div class="empty-history">Todavía no hay entregas registradas.</div>';return}
   historyData.slice(0,5).forEach(item=>{
-    const row=document.createElement("div");
-    row.className="recent-item";
-
-    const name=document.createElement("span");
-    name.className="recent-name";
-    name.textContent=item.nombre_cliente || "Sin nombre registrado";
-
-    const date=document.createElement("span");
-    date.className="recent-date";
-    date.textContent=item.created_at
-      ?new Date(item.created_at).toLocaleDateString("es-MX")
-      :"Sin fecha";
-
-    row.append(name,date);
-    recentList.appendChild(row);
+    const row=document.createElement("div");row.className="recent-item";
+    const name=document.createElement("span");name.className="recent-name";name.textContent=item.nombre_cliente || "Sin nombre registrado";
+    const date=document.createElement("span");date.className="recent-date";
+    date.textContent=item.created_at?new Date(item.created_at).toLocaleDateString("es-MX"):"Sin fecha";
+    row.append(name,date);recentList.appendChild(row);
   });
 }
-
-/* CONTAR ENTREGAS POR CLIENTE */
-
 function getClientCounts(){
   const counts={};
-  historyData.forEach(item=>{
-    const name=normalizeText(item.nombre_cliente || "Sin nombre registrado");
-    counts[name]=(counts[name] || 0)+1;
-  });
+  historyData.forEach(item=>{const name=normalizeText(item.nombre_cliente || "Sin nombre registrado");counts[name]=(counts[name] || 0)+1});
   return counts;
 }
-
-/* CARGAR HISTORIAL */
-
 async function loadHistory(){
-  historyList.textContent="Cargando historial...";
-  historyCount.textContent="";
-
-  const authorized=await verifyAdmin();
-  if(!authorized)return;
-
-  const {data,error}=await supabase
-    .from("entregas")
-    .select("token,nombre_cliente,created_at,storage_path")
-    .order("created_at",{ascending:false});
-
-  if(error){
-    historyList.textContent="No se pudo cargar el historial: "+error.message;
-    return;
-  }
-
+  historyList.textContent="Cargando historial...";historyCount.textContent="";
+  const authorized=await verifyAdmin();if(!authorized)return;
+  const {data,error}=await supabase.from("entregas").select("token,nombre_cliente,created_at,storage_path").order("created_at",{ascending:false});
+  if(error){historyList.textContent="No se pudo cargar el historial: "+error.message;return}
   historyData=data || [];
-
-  /* GENERAR VISTAS PREVIAS CON URLS FIRMADAS */
-
   await Promise.all(historyData.map(async item=>{
     item.previewUrl=null;
-
     if(!item.storage_path)return;
-
     try{
-      const {data:preview,error:previewError}=await supabase.storage
-        .from("fotografias")
-        .createSignedUrl(item.storage_path,3600);
-
-      if(!previewError && preview?.signedUrl){
-        item.previewUrl=preview.signedUrl;
-      }
-    }catch(error){
-      console.warn("No se pudo generar la vista previa:",error);
-    }
+      const {data:preview,error:previewError}=await supabase.storage.from("fotografias").createSignedUrl(item.storage_path,3600);
+      if(!previewError && preview?.signedUrl)item.previewUrl=preview.signedUrl;
+    }catch(error){console.warn("No se pudo generar la vista previa:",error)}
   }));
-
-  renderHistory();
-  renderDashboard();
+  renderHistory();renderDashboard();
 }
-
-/* EDITAR NOMBRE DEL CLIENTE */
-
 async function editClientName(item,button){
   const currentName=item.nombre_cliente || "";
   const newName=prompt("Escribe el nuevo nombre del cliente:",currentName);
-
   if(newName===null)return;
-
   const cleanName=newName.trim();
-
-  if(!cleanName){
-    alert("El nombre del cliente no puede quedar vacío.");
-    return;
-  }
-
-  if(cleanName===currentName){
-    alert("El nombre no ha cambiado.");
-    return;
-  }
-
-  button.disabled=true;
-  button.textContent="Guardando nombre...";
-
+  if(!cleanName){alert("El nombre del cliente no puede quedar vacío.");return}
+  if(cleanName===currentName){alert("El nombre no ha cambiado.");return}
+  button.disabled=true;button.textContent="Guardando nombre...";
   try{
-    const authorized=await verifyAdmin();
-    if(!authorized)throw new Error("Tu sesión no está autorizada.");
-
-    const {data,error}=await supabase
-      .from("entregas")
-      .update({nombre_cliente:cleanName})
-      .eq("token",item.token)
-      .select("token,nombre_cliente")
-      .maybeSingle();
-
+    const authorized=await verifyAdmin();if(!authorized)throw new Error("Tu sesión no está autorizada.");
+    const {data,error}=await supabase.from("entregas").update({nombre_cliente:cleanName}).eq("token",item.token).select("token,nombre_cliente").maybeSingle();
     if(error)throw error;
     if(!data)throw new Error("No se confirmó el cambio del nombre en Supabase.");
-
-    alert("El nombre del cliente se actualizó correctamente.");
-    await loadHistory();
-  }catch(error){
-    alert("No se pudo actualizar el nombre:\n\n"+error.message);
-    button.disabled=false;
-    button.textContent="Editar cliente";
-  }
+    alert("El nombre del cliente se actualizó correctamente.");await loadHistory();
+  }catch(error){alert("No se pudo actualizar el nombre:\n\n"+error.message);button.disabled=false;button.textContent="Editar cliente"}
 }
 
 /* MOSTRAR HISTORIAL */
-
 function renderHistory(){
   historyList.replaceChildren();
-
   const search=normalizeText(searchHistory.value);
-
-  const filtered=historyData.filter(item=>{
-    const name=normalizeText(item.nombre_cliente || "Sin nombre registrado");
-    return name.includes(search);
-  });
-
+  const filtered=historyData.filter(item=>normalizeText(item.nombre_cliente || "Sin nombre registrado").includes(search));
   historyCount.textContent=filtered.length+" de "+historyData.length+" entregas encontradas";
-
-  if(historyData.length===0){
-    historyList.innerHTML='<div class="empty-history">Todavía no hay entregas registradas.</div>';
-    return;
-  }
-
-  if(filtered.length===0){
-    historyList.innerHTML='<div class="empty-history">No se encontraron clientes con ese nombre.</div>';
-    return;
-  }
-
+  if(historyData.length===0){historyList.innerHTML='<div class="empty-history">Todavía no hay entregas registradas.</div>';return}
+  if(filtered.length===0){historyList.innerHTML='<div class="empty-history">No se encontraron clientes con ese nombre.</div>';return}
   const clientCounts=getClientCounts();
-
   filtered.forEach(item=>{
-    const card=document.createElement("div");
-    card.className="delivery";
-
-    /* VISTA PREVIA DE LA FOTOGRAFÍA */
-
-    const preview=document.createElement("div");
-    preview.className="delivery-preview";
-
+    const card=document.createElement("div");card.className="delivery";
+    const preview=document.createElement("div");preview.className="delivery-preview";
     if(item.previewUrl){
-      const image=document.createElement("img");
-      image.src=item.previewUrl;
-      image.alt="Fotografía de "+(item.nombre_cliente || "cliente");
-      image.loading="lazy";
-
-      image.addEventListener("error",()=>{
-        preview.replaceChildren();
-        preview.classList.add("no-preview");
-        preview.textContent="Vista previa no disponible";
-      });
-
+      const image=document.createElement("img");image.src=item.previewUrl;image.alt="Fotografía de "+(item.nombre_cliente || "cliente");image.loading="lazy";
+      image.addEventListener("error",()=>{preview.replaceChildren();preview.classList.add("no-preview");preview.textContent="Vista previa no disponible"});
       preview.appendChild(image);
-    }else{
-      preview.classList.add("no-preview");
-      preview.textContent="Vista previa no disponible";
-    }
-
-    const name=document.createElement("strong");
-    name.textContent=item.nombre_cliente || "Sin nombre registrado";
-
-    const count=document.createElement("span");
-    count.className="client-count";
-
+    }else{preview.classList.add("no-preview");preview.textContent="Vista previa no disponible"}
+    const name=document.createElement("strong");name.textContent=item.nombre_cliente || "Sin nombre registrado";
+    const count=document.createElement("span");count.className="client-count";
     const clientKey=normalizeText(item.nombre_cliente || "Sin nombre registrado");
     const total=clientCounts[clientKey] || 1;
     count.textContent=total+" "+(total===1?"entrega registrada":"entregas registradas");
+    const date=document.createElement("span");date.className="date";
+    date.textContent=item.created_at?new Date(item.created_at).toLocaleString("es-MX"):"Fecha no disponible";
+    const link=document.createElement("a");const clientUrl=makeClientLink(item.token);
+    link.href=clientUrl;link.textContent="Abrir entrega del cliente";link.target="_blank";link.rel="noopener";
 
-    const date=document.createElement("span");
-    date.className="date";
-    date.textContent=item.created_at
-      ?new Date(item.created_at).toLocaleString("es-MX")
-      :"Fecha no disponible";
-
-    const link=document.createElement("a");
-    const clientUrl=makeClientLink(item.token);
-    link.href=clientUrl;
-    link.textContent="Abrir entrega del cliente";
-    link.target="_blank";
-    link.rel="noopener";
-
-    const editButton=document.createElement("button");
-    editButton.className="edit-button";
-    editButton.textContent="Editar cliente";
+    const editButton=document.createElement("button");editButton.className="edit-button";editButton.textContent="Editar cliente";
     editButton.addEventListener("click",()=>editClientName(item,editButton));
-
-    const copy=document.createElement("button");
-    copy.className="secondary";
-    copy.textContent="Copiar enlace";
+    const copy=document.createElement("button");copy.className="secondary";copy.textContent="Copiar enlace";
     copy.addEventListener("click",async()=>{
-      try{
-        await navigator.clipboard.writeText(clientUrl);
-        copy.textContent="¡Enlace copiado!";
-      }catch{
-        copy.textContent="No se pudo copiar";
-      }
+      try{await navigator.clipboard.writeText(clientUrl);copy.textContent="¡Enlace copiado!"}
+      catch{copy.textContent="No se pudo copiar"}
     });
+    const showIPad=document.createElement("button");showIPad.className="ipad-button";showIPad.textContent="Mostrar en iPad";
+    showIPad.addEventListener("click",()=>sendToIPad(clientUrl,item.nombre_cliente || "Cliente",showIPad));
 
-    const showIPad=document.createElement("button");
-    showIPad.className="ipad-button";
-    showIPad.textContent="Mostrar en iPad";
-    showIPad.addEventListener("click",()=>{
-      sendToIPad(clientUrl,item.nombre_cliente || "Cliente",showIPad);
-    });
-
-    /* DESCARGAR TARJETA FI */
-
-    const downloadQR=document.createElement("button");
-    downloadQR.className="secondary";
-    downloadQR.textContent="Descargar tarjeta FI";
-
+    const downloadQR=document.createElement("button");downloadQR.className="secondary";downloadQR.textContent="Descargar tarjeta FI";
     downloadQR.addEventListener("click",async()=>{
       try{
-        downloadQR.disabled=true;
-        downloadQR.textContent="Preparando tarjeta...";
-
+        downloadQR.disabled=true;downloadQR.textContent="Preparando tarjeta...";
         const qrUrl="https://api.qrserver.com/v1/create-qr-code/?size=700x700&data="+encodeURIComponent(clientUrl);
-        const response=await fetch(qrUrl);
-        if(!response.ok)throw new Error("No se pudo obtener el QR");
-
-        const qrBlob=await response.blob();
-        const qrImage=await createImageBitmap(qrBlob);
-
-        const canvas=document.createElement("canvas");
-        canvas.width=1080;
-        canvas.height=1350;
+        const response=await fetch(qrUrl);if(!response.ok)throw new Error("No se pudo obtener el QR");
+        const qrBlob=await response.blob();const qrImage=await createImageBitmap(qrBlob);
+        const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1350;
         const ctx=canvas.getContext("2d");
-
-        ctx.fillStyle="#101010";
-        ctx.fillRect(0,0,1080,1350);
-
-        ctx.strokeStyle="#777";
-        ctx.lineWidth=2;
-        ctx.strokeRect(55,55,970,1240);
-
-        ctx.textAlign="center";
-        ctx.fillStyle="#ffffff";
-        ctx.font="bold 58px Arial";
-        ctx.fillText("FI FOTOGRAFIA",540,190);
-
-        ctx.fillStyle="#999999";
-        ctx.font="22px Arial";
-        ctx.fillText("CAPTURANDO MOMENTOS",540,235);
-
-        ctx.strokeStyle="#555555";
-        ctx.beginPath();
-        ctx.moveTo(230,285);
-        ctx.lineTo(850,285);
-        ctx.stroke();
-
-        ctx.fillStyle="#ffffff";
-        ctx.font="30px Arial";
-        ctx.fillText("UNA ENTREGA ESPECIAL PARA",540,365);
-
-        let client=item.nombre_cliente || "Cliente";
-        let fontSize=42;
-        ctx.font="bold "+fontSize+"px Arial";
-
-        while(ctx.measureText(client).width>850 && fontSize>24){
-          fontSize-=2;
-          ctx.font="bold "+fontSize+"px Arial";
-        }
-
+        ctx.fillStyle="#101010";ctx.fillRect(0,0,1080,1350);
+        ctx.strokeStyle="#777";ctx.lineWidth=2;ctx.strokeRect(55,55,970,1240);
+        ctx.textAlign="center";ctx.fillStyle="#ffffff";ctx.font="bold 58px Arial";ctx.fillText("FI FOTOGRAFIA",540,190);
+        ctx.fillStyle="#999999";ctx.font="22px Arial";ctx.fillText("CAPTURANDO MOMENTOS",540,235);
+        ctx.strokeStyle="#555555";ctx.beginPath();ctx.moveTo(230,285);ctx.lineTo(850,285);ctx.stroke();
+        ctx.fillStyle="#ffffff";ctx.font="30px Arial";ctx.fillText("UNA ENTREGA ESPECIAL PARA",540,365);
+        let client=item.nombre_cliente || "Cliente";let fontSize=42;ctx.font="bold "+fontSize+"px Arial";
+        while(ctx.measureText(client).width>850 && fontSize>24){fontSize-=2;ctx.font="bold "+fontSize+"px Arial"}
         ctx.fillText(client,540,430);
-
-        ctx.fillStyle="#ffffff";
-        ctx.fillRect(240,490,600,600);
-        ctx.drawImage(qrImage,270,520,540,540);
-
-        ctx.fillStyle="#ffffff";
-        ctx.font="28px Arial";
-        ctx.fillText("ESCANEA PARA VER TU FOTOGRAFÍA",540,1170);
-
-        ctx.fillStyle="#999999";
-        ctx.font="22px Arial";
-        ctx.fillText("Abre tu enlace y descarga tu recuerdo",540,1215);
-
+        ctx.fillStyle="#ffffff";ctx.fillRect(240,490,600,600);ctx.drawImage(qrImage,270,520,540,540);
+        ctx.fillStyle="#ffffff";ctx.font="28px Arial";ctx.fillText("ESCANEA PARA VER TU FOTOGRAFÍA",540,1170);
+        ctx.fillStyle="#999999";ctx.font="22px Arial";ctx.fillText("Abre tu enlace y descarga tu recuerdo",540,1215);
         canvas.toBlob(blob=>{
-          if(!blob){
-            alert("No se pudo crear la tarjeta.");
-            return;
-          }
-
-          const imageUrl=URL.createObjectURL(blob);
-          const a=document.createElement("a");
-          a.href=imageUrl;
-          a.download="FI-Fotografia-"+client.replace(/[^a-zA-Z0-9_-]/g,"_")+".png";
-          a.click();
+          if(!blob){alert("No se pudo crear la tarjeta.");return}
+          const imageUrl=URL.createObjectURL(blob);const a=document.createElement("a");
+          a.href=imageUrl;a.download="FI-Fotografia-"+client.replace(/[^a-zA-Z0-9_-]/g,"_")+".png";a.click();
           setTimeout(()=>URL.revokeObjectURL(imageUrl),2000);
         },"image/png");
-
-      }catch(error){
-        alert("No se pudo generar la tarjeta: "+error.message);
-      }finally{
-        downloadQR.disabled=false;
-        downloadQR.textContent="Descargar tarjeta FI";
-      }
+      }catch(error){alert("No se pudo generar la tarjeta: "+error.message)}
+      finally{downloadQR.disabled=false;downloadQR.textContent="Descargar tarjeta FI"}
     });
 
-    /* ELIMINAR ENTREGA Y FOTOGRAFÍA */
-
-    const deleteButton=document.createElement("button");
-    deleteButton.className="delete-button";
-    deleteButton.textContent="Eliminar entrega";
-
+    const deleteButton=document.createElement("button");deleteButton.className="delete-button";deleteButton.textContent="Eliminar entrega";
     deleteButton.addEventListener("click",async()=>{
       const clientName=item.nombre_cliente || "Cliente";
-
-      const confirmar=confirm(
-        "¿Deseas eliminar definitivamente esta entrega de "+clientName+"?\n\n"+
-        "También se eliminará su fotografía de Supabase.\n\n"+
-        "Esta acción no se puede deshacer."
-      );
-
+      const confirmar=confirm("¿Deseas eliminar definitivamente esta entrega de "+clientName+"?\n\nTambién se eliminará su fotografía de Supabase.\n\nEsta acción no se puede deshacer.");
       if(!confirmar)return;
-
-      deleteButton.disabled=true;
-      deleteButton.textContent="Eliminando fotografía...";
-
+      deleteButton.disabled=true;deleteButton.textContent="Eliminando fotografía...";
       try{
-        const authorized=await verifyAdmin();
-        if(!authorized)throw new Error("Tu sesión no está autorizada.");
-
-        if(!item.storage_path){
-          throw new Error("No se encontró la ruta de la fotografía. No se eliminó el registro.");
-        }
-
-        const storagePath=item.storage_path;
-        const lastSlash=storagePath.lastIndexOf("/");
-        const folder=storagePath.substring(0,lastSlash);
-        const fileName=storagePath.substring(lastSlash+1);
-
-        if(!folder || !fileName){
-          throw new Error("La ruta de la fotografía no tiene un formato válido.");
-        }
-
-        const {error:storageError}=await supabase.storage
-          .from("fotografias")
-          .remove([storagePath]);
-
-        if(storageError){
-          throw new Error("Supabase rechazó la eliminación de la fotografía: "+storageError.message);
-        }
-
+        const authorized=await verifyAdmin();if(!authorized)throw new Error("Tu sesión no está autorizada.");
+        if(!item.storage_path)throw new Error("No se encontró la ruta de la fotografía. No se eliminó el registro.");
+        const storagePath=item.storage_path;const lastSlash=storagePath.lastIndexOf("/");
+        const folder=storagePath.substring(0,lastSlash);const fileName=storagePath.substring(lastSlash+1);
+        if(!folder || !fileName)throw new Error("La ruta de la fotografía no tiene un formato válido.");
+        const {error:storageError}=await supabase.storage.from("fotografias").remove([storagePath]);
+        if(storageError)throw new Error("Supabase rechazó la eliminación de la fotografía: "+storageError.message);
         deleteButton.textContent="Verificando eliminación...";
-
-        const {data:remaining,error:checkError}=await supabase.storage
-          .from("fotografias")
-          .list(folder,{search:fileName,limit:100});
-
-        if(checkError){
-          throw new Error("No se pudo verificar si la fotografía fue eliminada. El registro se conservó. "+checkError.message);
-        }
-
+        const {data:remaining,error:checkError}=await supabase.storage.from("fotografias").list(folder,{search:fileName,limit:100});
+        if(checkError)throw new Error("No se pudo verificar si la fotografía fue eliminada. El registro se conservó. "+checkError.message);
         const fileStillExists=(remaining || []).some(file=>file.name===fileName);
-
-        if(fileStillExists){
-          throw new Error("La fotografía todavía aparece en Storage. No se eliminó el registro de la entrega.");
-        }
-
+        if(fileStillExists)throw new Error("La fotografía todavía aparece en Storage. No se eliminó el registro de la entrega.");
         deleteButton.textContent="Eliminando registro...";
-
-        const {data:deletedRows,error:deleteError}=await supabase
-          .from("entregas")
-          .delete()
-          .eq("token",item.token)
-          .select("token");
-
-        if(deleteError){
-          throw new Error("La fotografía fue eliminada, pero no se pudo borrar el registro: "+deleteError.message);
-        }
-
-        if(!deletedRows || deletedRows.length===0){
-          throw new Error("La fotografía fue eliminada, pero no se confirmó la eliminación del registro.");
-        }
-
-        alert("La entrega de "+clientName+" fue eliminada correctamente.");
-        await loadHistory();
-
-      }catch(error){
-        alert("No se pudo completar la eliminación:\n\n"+error.message);
-        deleteButton.disabled=false;
-        deleteButton.textContent="Eliminar entrega";
-      }
+        const {data:deletedRows,error:deleteError}=await supabase.from("entregas").delete().eq("token",item.token).select("token");
+        if(deleteError)throw new Error("La fotografía fue eliminada, pero no se pudo borrar el registro: "+deleteError.message);
+        if(!deletedRows || deletedRows.length===0)throw new Error("La fotografía fue eliminada, pero no se confirmó la eliminación del registro.");
+        alert("La entrega de "+clientName+" fue eliminada correctamente.");await loadHistory();
+      }catch(error){alert("No se pudo completar la eliminación:\n\n"+error.message);deleteButton.disabled=false;deleteButton.textContent="Eliminar entrega"}
     });
 
-    card.append(
-      preview,
-      name,
-      count,
-      date,
-      link,
-      editButton,
-      copy,
-      showIPad,
-      downloadQR,
-      deleteButton
-    );
-
+    /* AGRUPAR LOS BOTONES PARA CONTROLAR SU DISTRIBUCIÓN */
+    const actions=document.createElement("div");
+    actions.className="delivery-actions";
+    actions.append(editButton,copy,showIPad,downloadQR,deleteButton);
+    card.append(preview,name,count,date,link,actions);
     historyList.appendChild(card);
   });
 }
-
-/* BUSCADOR */
-
 searchHistory.addEventListener("input",renderHistory);
-
-/* INICIAR SESIÓN */
 
 document.getElementById("loginButton").addEventListener("click",async()=>{
   const email=document.getElementById("email").value.trim();
   const password=document.getElementById("password").value;
-
-  if(!email || !password){
-    loginStatus.textContent="Ingresa tu correo y contraseña.";
-    return;
-  }
-
-  const button=document.getElementById("loginButton");
-  button.disabled=true;
-  loginStatus.textContent="Verificando acceso...";
-
+  if(!email || !password){loginStatus.textContent="Ingresa tu correo y contraseña.";return}
+  const button=document.getElementById("loginButton");button.disabled=true;loginStatus.textContent="Verificando acceso...";
   try{
-    const {error}=await supabase.auth.signInWithPassword({email,password});
-    if(error)throw error;
-
+    const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;
     const authorized=await verifyAdmin();
-
-    if(authorized){
-      loginStatus.textContent="";
-      await loadHistory();
-      await showView("home");
-    }
-  }catch(error){
-    loginStatus.textContent="No se pudo iniciar sesión: "+error.message;
-  }finally{
-    button.disabled=false;
-  }
+    if(authorized){loginStatus.textContent="";await loadHistory();await showView("home")}
+  }catch(error){loginStatus.textContent="No se pudo iniciar sesión: "+error.message}
+  finally{button.disabled=false}
 });
-
-/* SUBIR FOTOGRAFÍA Y CREAR ENTREGA */
 
 document.getElementById("uploadButton").addEventListener("click",async()=>{
   const button=document.getElementById("uploadButton");
   const file=document.getElementById("photoFile").files[0];
   const clientName=document.getElementById("clientName").value.trim();
-
-  if(!clientName){
-    status.textContent="Escribe el nombre del cliente.";
-    return;
-  }
-
-  if(!file){
-    status.textContent="Primero selecciona una fotografía.";
-    return;
-  }
-
-  if(!file.type.startsWith("image/")){
-    status.textContent="Selecciona un archivo de imagen válido.";
-    return;
-  }
-
-  button.disabled=true;
-  status.textContent="Subiendo fotografía...";
-
+  if(!clientName){status.textContent="Escribe el nombre del cliente.";return}
+  if(!file){status.textContent="Primero selecciona una fotografía.";return}
+  if(!file.type.startsWith("image/")){status.textContent="Selecciona un archivo de imagen válido.";return}
+  button.disabled=true;status.textContent="Subiendo fotografía...";
   try{
-    const authorized=await verifyAdmin();
-    if(!authorized)throw new Error("Tu sesión no está autorizada.");
-
-    const extension=file.name.includes(".")
-      ?file.name.split(".").pop().toLowerCase()
-      :"jpg";
-
-    const safeName=file.name
-      .replace(/\.[^/.]+$/,"")
-      .replace(/[^a-zA-Z0-9_-]/g,"_");
-
+    const authorized=await verifyAdmin();if(!authorized)throw new Error("Tu sesión no está autorizada.");
+    const extension=file.name.includes(".")?file.name.split(".").pop().toLowerCase():"jpg";
+    const safeName=file.name.replace(/\.[^/.]+$/,"").replace(/[^a-zA-Z0-9_-]/g,"_");
     const storagePath="entregas/"+crypto.randomUUID()+"-"+safeName+"."+extension;
-
-    const {error:uploadError}=await supabase.storage
-      .from("fotografias")
-      .upload(storagePath,file,{
-        cacheControl:"3600",
-        contentType:file.type,
-        upsert:false
-      });
-
+    const {error:uploadError}=await supabase.storage.from("fotografias").upload(storagePath,file,{cacheControl:"3600",contentType:file.type,upsert:false});
     if(uploadError)throw uploadError;
-
     status.textContent="Registrando entrega...";
-
-    const {data:delivery,error:insertError}=await supabase
-      .from("entregas")
-      .insert({
-        storage_path:storagePath,
-        nombre_cliente:clientName
-      })
-      .select("token")
-      .single();
-
+    const {data:delivery,error:insertError}=await supabase.from("entregas").insert({storage_path:storagePath,nombre_cliente:clientName}).select("token").single();
     if(insertError)throw insertError;
-
     const link=makeClientLink(delivery.token);
-
-    document.getElementById("deliveryLink").href=link;
-    document.getElementById("deliveryLink").textContent=link;
-
-    document.getElementById("qr").src=
-      "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(link);
-
-    result.style.display="block";
-    status.textContent="Entrega creada. Enviando al iPad...";
-
+    document.getElementById("deliveryLink").href=link;document.getElementById("deliveryLink").textContent=link;
+    document.getElementById("qr").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(link);
+    result.style.display="block";status.textContent="Entrega creada. Enviando al iPad...";
     const enviado=await sendToIPad(link,clientName);
-
-    status.textContent=enviado
-      ?"¡Entrega creada y enviada al iPad correctamente!"
-      :"Entrega creada correctamente, pero no se pudo enviar al iPad. Puedes intentarlo desde Entregas.";
-
+    status.textContent=enviado?"¡Entrega creada y enviada al iPad correctamente!":"Entrega creada correctamente, pero no se pudo enviar al iPad. Puedes intentarlo desde Entregas.";
     await loadHistory();
-
-  }catch(error){
-    status.textContent="Ocurrió un error: "+error.message;
-  }finally{
-    button.disabled=false;
-  }
+  }catch(error){status.textContent="Ocurrió un error: "+error.message}
+  finally{button.disabled=false}
 });
-
-/* COPIAR ENLACE DE NUEVA ENTREGA */
 
 document.getElementById("copyButton").addEventListener("click",async()=>{
   const link=document.getElementById("deliveryLink").href;
-  try{
-    await navigator.clipboard.writeText(link);
-    status.textContent="Enlace copiado correctamente.";
-  }catch{
-    status.textContent="No se pudo copiar automáticamente.";
-  }
+  try{await navigator.clipboard.writeText(link);status.textContent="Enlace copiado correctamente."}
+  catch{status.textContent="No se pudo copiar automáticamente."}
 });
-
-/* NUEVA ENTREGA */
-
 document.getElementById("newButton").addEventListener("click",()=>{
-  document.getElementById("photoFile").value="";
-  document.getElementById("clientName").value="";
-  result.style.display="none";
-  status.textContent="";
+  document.getElementById("photoFile").value="";document.getElementById("clientName").value="";
+  result.style.display="none";status.textContent="";
 });
-
-/* ACTUALIZAR HISTORIAL */
-
 document.getElementById("refreshButton").addEventListener("click",loadHistory);
-
-/* LIMPIAR PANTALLA DEL IPAD */
 
 document.getElementById("clearIPadButton").addEventListener("click",async()=>{
   const button=document.getElementById("clearIPadButton");
   const title=button.querySelector(".action-title");
   const originalTitle="Limpiar pantalla iPad";
-
-  const confirmar=confirm(
-    "¿Deseas limpiar la pantalla del iPad? Esto no eliminará ninguna fotografía ni entrega."
-  );
-
+  const confirmar=confirm("¿Deseas limpiar la pantalla del iPad? Esto no eliminará ninguna fotografía ni entrega.");
   if(!confirmar)return;
-
-  button.disabled=true;
-  title.textContent="Limpiando pantalla...";
-
+  button.disabled=true;title.textContent="Limpiando pantalla...";
   try{
-    const authorized=await verifyAdmin();
-    if(!authorized)throw new Error("Tu sesión no está autorizada.");
-
-    const {error}=await photoQrDb
-      .from("qr_display")
-      .update({
-        qr_url:null,
-        client_name:null,
-        updated_at:new Date().toISOString()
-      })
-      .eq("id","current");
-
+    const authorized=await verifyAdmin();if(!authorized)throw new Error("Tu sesión no está autorizada.");
+    const {error}=await photoQrDb.from("qr_display").update({qr_url:null,client_name:null,updated_at:new Date().toISOString()}).eq("id","current");
     if(error)throw error;
     title.textContent="¡Pantalla limpia!";
-
-  }catch(error){
-    alert("No se pudo limpiar el iPad: "+error.message);
-    title.textContent=originalTitle;
-  }finally{
-    button.disabled=false;
-    setTimeout(()=>{title.textContent=originalTitle;},2500);
-  }
+  }catch(error){alert("No se pudo limpiar el iPad: "+error.message);title.textContent=originalTitle}
+  finally{button.disabled=false;setTimeout(()=>{title.textContent=originalTitle},2500)}
 });
-
-/* ABRIR PANTALLA DEL IPAD */
-
 document.getElementById("openIPadButton").addEventListener("click",()=>{
-  window.open(
-    "https://jhonatanfim.github.io/photo-qr/?screen=display",
-    "_blank",
-    "noopener"
-  );
+  window.open("https://jhonatanfim.github.io/photo-qr/?screen=display","_blank","noopener");
 });
-
-/* CERRAR SESIÓN */
-
 document.getElementById("logoutButton").addEventListener("click",async()=>{
-  await supabase.auth.signOut();
-  dashboard.style.display="none";
-  loginPanel.style.display="block";
-  loginStatus.textContent="Sesión cerrada.";
+  await supabase.auth.signOut();dashboard.style.display="none";loginPanel.style.display="block";loginStatus.textContent="Sesión cerrada.";
 });
-
-/* CAMBIOS DE SESIÓN */
-
 supabase.auth.onAuthStateChange(event=>{
-  if(event==="SIGNED_OUT"){
-    dashboard.style.display="none";
-    loginPanel.style.display="block";
-  }
+  if(event==="SIGNED_OUT"){dashboard.style.display="none";loginPanel.style.display="block"}
 });
-
-/* INICIAR */
-
 async function initialize(){
   const authorized=await verifyAdmin();
-
-  if(authorized){
-    await loadHistory();
-    await showView("home");
-  }
+  if(authorized){await loadHistory();await showView("home")}
 }
-
 initialize();
-
 </script>
 </body>
 </html>
