@@ -2,277 +2,321 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080808">
-  <title>Administración | FI Fotografia</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>FI Fotografia | Administración</title>
 
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #080808;
-      color: #f5f5f5;
-      font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 390px;
-      text-align: center;
-    }
-
-    .brand {
-      font-size: 25px;
-      letter-spacing: 5px;
-      margin-bottom: 9px;
-    }
-
-    .subtitle {
-      color: #888;
-      font-size: 10px;
-      letter-spacing: 4px;
-      margin-bottom: 45px;
-    }
-
-    .panel {
-      background: #111;
-      border: 1px solid #292929;
-      padding: 30px 25px;
-      text-align: left;
-    }
-
-    h1 {
-      font-size: 21px;
-      font-weight: 400;
-      text-align: center;
-      margin: 0 0 28px;
-    }
-
-    label {
-      display: block;
-      color: #aaa;
-      font-size: 12px;
-      margin: 18px 0 8px;
-    }
-
-    input {
-      width: 100%;
-      padding: 14px;
-      background: #080808;
-      color: white;
-      border: 1px solid #333;
-      outline: none;
-      font-size: 14px;
-    }
-
-    input:focus {
-      border-color: #aaa;
-    }
-
-    button {
-      width: 100%;
-      padding: 15px;
-      margin-top: 25px;
-      background: #eee;
-      color: #111;
-      border: none;
-      cursor: pointer;
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
-
-    button:disabled {
-      opacity: .5;
-      cursor: wait;
-    }
-
-    #message {
-      color: #aaa;
-      font-size: 13px;
-      line-height: 1.5;
-      text-align: center;
-      margin-top: 20px;
-    }
-
-    #dashboard {
-      display: none;
-      text-align: center;
-    }
-
-    .welcome {
-      color: #aaa;
-      line-height: 1.6;
-      font-size: 14px;
-    }
-
-    footer {
-      margin-top: 35px;
-      color: #666;
-      font-size: 10px;
-      letter-spacing: 2px;
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#101010;
+  color:#f5f5f5;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+.container{
+  width:min(650px,92%);
+  margin:50px auto;
+}
+h1{
+  text-align:center;
+  letter-spacing:5px;
+  font-size:27px;
+  margin-bottom:8px;
+}
+.subtitle{
+  text-align:center;
+  color:#999;
+  letter-spacing:3px;
+  font-size:11px;
+  margin-bottom:40px;
+}
+.panel{
+  background:#191919;
+  border:1px solid #333;
+  border-radius:12px;
+  padding:25px;
+  margin-bottom:20px;
+}
+h2{
+  font-size:18px;
+  font-weight:500;
+  margin-top:0;
+}
+input{
+  width:100%;
+  padding:14px;
+  margin:9px 0;
+  background:#101010;
+  border:1px solid #444;
+  border-radius:6px;
+  color:white;
+}
+input[type=file]{padding:12px}
+button{
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border:0;
+  border-radius:6px;
+  background:#eee;
+  color:#111;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:wait}
+.secondary{
+  background:#292929;
+  color:white;
+  border:1px solid #444;
+}
+#status{
+  color:#bbb;
+  font-size:14px;
+  line-height:1.5;
+  margin-top:15px;
+  white-space:pre-wrap;
+}
+#dashboard,#result{display:none}
+#result{
+  text-align:center;
+  margin-top:20px;
+}
+#result a{color:#ddd;word-break:break-all}
+#qr{
+  display:block;
+  width:200px;
+  height:200px;
+  background:white;
+  padding:8px;
+  margin:20px auto;
+}
+.small{color:#888;font-size:12px}
+</style>
 </head>
 
 <body>
+<div class="container">
 
-  <div class="container">
+  <h1>FI FOTOGRAFIA</h1>
+  <div class="subtitle">CAPTURANDO MOMENTOS</div>
 
-    <div class="brand">FI FOTOGRAFIA</div>
-    <div class="subtitle">ADMINISTRACIÓN</div>
+  <section class="panel" id="loginPanel">
+    <h2>Acceso de administrador</h2>
+    <input id="email" type="email" placeholder="Correo electrónico">
+    <input id="password" type="password" placeholder="Contraseña">
+    <button id="loginButton">Iniciar sesión</button>
+    <div id="loginStatus"></div>
+  </section>
 
-    <section class="panel" id="loginPanel">
-      <h1>Acceso privado</h1>
+  <section id="dashboard">
+    <div class="panel">
+      <h2>Panel de administración</h2>
+      <p class="small">Selecciona la fotografía que deseas entregar.</p>
 
-      <form id="loginForm">
-        <label for="email">Correo electrónico</label>
-        <input
-          id="email"
-          type="email"
-          autocomplete="username"
-          required
-          placeholder="Tu correo"
-        >
+      <input id="photoFile" type="file" accept="image/*">
 
-        <label for="password">Contraseña</label>
-        <input
-          id="password"
-          type="password"
-          autocomplete="current-password"
-          required
-          placeholder="Tu contraseña"
-        >
+      <button id="uploadButton">Subir fotografía y generar entrega</button>
 
-        <button id="loginButton" type="submit">
-          INICIAR SESIÓN
-        </button>
-      </form>
+      <div id="status"></div>
+    </div>
 
-      <div id="message"></div>
-    </section>
+    <div class="panel" id="result">
+      <h2>Entrega creada correctamente</h2>
+      <p class="small">Enlace individual del cliente:</p>
+      <p><a id="deliveryLink" target="_blank" rel="noopener"></a></p>
 
-    <section class="panel" id="dashboard">
-      <h1>Bienvenido</h1>
-      <p class="welcome">
-        Tu acceso de administrador fue verificado correctamente.
-        Estamos preparando tu espacio de trabajo.
-      </p>
+      <img id="qr" alt="Código QR de la entrega">
 
-      <button id="logoutButton" type="button">
-        CERRAR SESIÓN
-      </button>
-    </section>
+      <button id="copyButton">Copiar enlace</button>
+      <button class="secondary" id="newButton">Nueva entrega</button>
+    </div>
 
-    <footer>FI FOTOGRAFIA · PANEL PRIVADO</footer>
+    <button class="secondary" id="logoutButton">Cerrar sesión</button>
+  </section>
 
-  </div>
+</div>
 
-  <script type="module">
-    import { createClient }
-      from "https://esm.sh/@supabase/supabase-js@2";
+<script type="module">
+import { createClient } from
+"https://esm.sh/@supabase/supabase-js@2";
 
-    const SUPABASE_URL =
-      "https://cufvkmvnoxlqoeygjzoq.supabase.co";
+const SUPABASE_URL =
+"https://cufvkmvnoxlqoeygjzoq.supabase.co";
 
-    const SUPABASE_KEY =
-      "sb_publishable_XFw-l4YugKR2weZQHzLYuw_dgmNBy6O";
+const SUPABASE_KEY =
+"sb_publishable_XFw-l4YugKR2weZQHzLYuw_dgmNBy6O";
 
-    const supabase = createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const loginPanel = document.getElementById("loginPanel");
-    const dashboard = document.getElementById("dashboard");
-    const message = document.getElementById("message");
-    const loginButton = document.getElementById("loginButton");
+const loginPanel = document.getElementById("loginPanel");
+const dashboard = document.getElementById("dashboard");
+const loginStatus = document.getElementById("loginStatus");
+const status = document.getElementById("status");
+const result = document.getElementById("result");
 
-    async function verifyAdmin() {
-      const { data: { session } } =
-        await supabase.auth.getSession();
+async function verifyAdmin(){
+  const {data:{session}} = await supabase.auth.getSession();
 
-      if (!session) {
-        showLogin();
-        return;
-      }
+  if(!session){
+    loginPanel.style.display="block";
+    dashboard.style.display="none";
+    return false;
+  }
 
-      const { data, error } = await supabase
-        .from("administradores")
-        .select("user_id")
-        .eq("user_id", session.user.id)
-        .maybeSingle();
+  const {data,error} = await supabase
+    .from("administradores")
+    .select("user_id")
+    .eq("user_id",session.user.id)
+    .maybeSingle();
 
-      if (error || !data) {
-        await supabase.auth.signOut();
-        showLogin();
-        message.textContent =
-          "Esta cuenta no tiene autorización de administrador.";
-        return;
-      }
+  if(error || !data){
+    await supabase.auth.signOut();
+    loginStatus.textContent =
+      "Esta cuenta no tiene autorización de administrador.";
+    return false;
+  }
 
-      loginPanel.style.display = "none";
-      dashboard.style.display = "block";
+  loginPanel.style.display="none";
+  dashboard.style.display="block";
+  return true;
+}
+
+document.getElementById("loginButton").addEventListener("click",async()=>{
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  loginStatus.textContent="Verificando acceso...";
+
+  const {error} = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if(error){
+    loginStatus.textContent="No se pudo iniciar sesión: "+error.message;
+    return;
+  }
+
+  const authorized = await verifyAdmin();
+
+  if(authorized){
+    loginStatus.textContent="";
+  }
+});
+
+document.getElementById("uploadButton").addEventListener("click",async()=>{
+  const button = document.getElementById("uploadButton");
+  const file = document.getElementById("photoFile").files[0];
+
+  if(!file){
+    status.textContent="Primero selecciona una fotografía.";
+    return;
+  }
+
+  if(!file.type.startsWith("image/")){
+    status.textContent="Selecciona un archivo de imagen válido.";
+    return;
+  }
+
+  button.disabled=true;
+  status.textContent="Subiendo fotografía...";
+
+  try{
+    const authorized = await verifyAdmin();
+
+    if(!authorized){
+      throw new Error("Tu sesión no está autorizada.");
     }
 
-    function showLogin() {
-      loginPanel.style.display = "block";
-      dashboard.style.display = "none";
-    }
+    const extension = file.name.includes(".")
+      ? file.name.split(".").pop().toLowerCase()
+      : "jpg";
 
-    document.getElementById("loginForm")
-      .addEventListener("submit", async (event) => {
-        event.preventDefault();
+    const safeName = file.name
+      .replace(/\.[^/.]+$/,"")
+      .replace(/[^a-zA-Z0-9_-]/g,"_");
 
-        loginButton.disabled = true;
-        loginButton.textContent = "VERIFICANDO...";
-        message.textContent = "";
+    const storagePath =
+      "entregas/"+crypto.randomUUID()+"-"+safeName+"."+extension;
 
-        const email =
-          document.getElementById("email").value.trim();
-
-        const password =
-          document.getElementById("password").value;
-
-        const { error } =
-          await supabase.auth.signInWithPassword({
-            email,
-            password
-          });
-
-        if (error) {
-          message.textContent =
-            "No se pudo iniciar sesión. Revisa tu correo y contraseña.";
-          loginButton.disabled = false;
-          loginButton.textContent = "INICIAR SESIÓN";
-          return;
-        }
-
-        await verifyAdmin();
-
-        loginButton.disabled = false;
-        loginButton.textContent = "INICIAR SESIÓN";
+    const {error:uploadError} = await supabase.storage
+      .from("fotografias")
+      .upload(storagePath,file,{
+        cacheControl:"3600",
+        contentType:file.type,
+        upsert:false
       });
 
-    document.getElementById("logoutButton")
-      .addEventListener("click", async () => {
-        await supabase.auth.signOut();
-        showLogin();
-        message.textContent = "";
-      });
+    if(uploadError) throw uploadError;
 
-    supabase.auth.onAuthStateChange((event) => {
-      if (event === "SIGNED_OUT") showLogin();
-    });
+    status.textContent="Registrando entrega...";
 
-    verifyAdmin();
-  </script>
+    const {data:delivery,error:insertError} = await supabase
+      .from("entregas")
+      .insert({storage_path:storagePath})
+      .select("token")
+      .single();
 
+    if(insertError) throw insertError;
+
+    const baseUrl = new URL("./",window.location.href);
+    const clientUrl = new URL(baseUrl);
+    clientUrl.searchParams.set("foto",delivery.token);
+
+    const link = clientUrl.toString();
+
+    document.getElementById("deliveryLink").href=link;
+    document.getElementById("deliveryLink").textContent=link;
+
+    document.getElementById("qr").src =
+      "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+
+      encodeURIComponent(link);
+
+    result.style.display="block";
+    status.textContent="Fotografía subida y entrega registrada correctamente.";
+
+  }catch(error){
+    status.textContent="Ocurrió un error: "+error.message;
+  }finally{
+    button.disabled=false;
+  }
+});
+
+document.getElementById("copyButton").addEventListener("click",async()=>{
+  const link=document.getElementById("deliveryLink").href;
+
+  try{
+    await navigator.clipboard.writeText(link);
+    status.textContent="Enlace copiado correctamente.";
+  }catch{
+    status.textContent="No se pudo copiar automáticamente. Selecciona el enlace y cópialo.";
+  }
+});
+
+document.getElementById("newButton").addEventListener("click",()=>{
+  document.getElementById("photoFile").value="";
+  result.style.display="none";
+  status.textContent="";
+});
+
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+  await supabase.auth.signOut();
+  dashboard.style.display="none";
+  loginPanel.style.display="block";
+  loginStatus.textContent="Sesión cerrada.";
+});
+
+supabase.auth.onAuthStateChange((event)=>{
+  if(event==="SIGNED_OUT"){
+    dashboard.style.display="none";
+    loginPanel.style.display="block";
+  }
+});
+
+verifyAdmin();
+</script>
 </body>
 </html>
