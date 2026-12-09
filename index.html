@@ -310,6 +310,7 @@
 
       <!-- INSTAGRAM -->
       <a
+        id="instagramLink"
         href="https://www.instagram.com/ipina_francisco/"
         target="_blank"
         rel="noopener noreferrer"
@@ -325,6 +326,7 @@
 
       <!-- FACEBOOK -->
       <a
+        id="facebookLink"
         href="https://www.facebook.com/share/1BarE4F567/"
         target="_blank"
         rel="noopener noreferrer"
@@ -339,6 +341,7 @@
 
       <!-- WHATSAPP -->
       <a
+        id="whatsappLink"
         class="whatsapp"
         href="https://wa.me/528130784444"
         target="_blank"
@@ -377,7 +380,86 @@
     const downloadButton = document.getElementById("downloadButton");
     const downloadNote = document.getElementById("downloadNote");
 
+    const instagramLink = document.getElementById("instagramLink");
+    const facebookLink = document.getElementById("facebookLink");
+    const whatsappLink = document.getElementById("whatsappLink");
+
     let photoUrl = null;
+
+    /*
+      CARGAR REDES SOCIALES DESDE SUPABASE
+    */
+
+    async function loadSocialLinks() {
+      try {
+        const response = await fetch(
+          SUPABASE_URL +
+          "/rest/v1/redes_sociales?id=eq.1&select=instagram_url,facebook_url,whatsapp_number",
+          {
+            method: "GET",
+            headers: {
+              "apikey": SUPABASE_KEY,
+              "Authorization": "Bearer " + SUPABASE_KEY
+            }
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("No se pudo consultar la configuración de redes.");
+        }
+
+        const rows = await response.json();
+
+        if (!Array.isArray(rows) || rows.length === 0) {
+          return;
+        }
+
+        const settings = rows[0];
+
+        // Instagram: aceptar únicamente direcciones HTTPS válidas.
+        if (settings.instagram_url) {
+          try {
+            const url = new URL(settings.instagram_url);
+
+            if (url.protocol === "https:") {
+              instagramLink.href = url.href;
+            }
+          } catch (error) {
+            console.warn("La dirección de Instagram no es válida.");
+          }
+        }
+
+        // Facebook: aceptar únicamente direcciones HTTPS válidas.
+        if (settings.facebook_url) {
+          try {
+            const url = new URL(settings.facebook_url);
+
+            if (url.protocol === "https:") {
+              facebookLink.href = url.href;
+            }
+          } catch (error) {
+            console.warn("La dirección de Facebook no es válida.");
+          }
+        }
+
+        // WhatsApp: construir el enlace con el número guardado.
+        if (settings.whatsapp_number) {
+          const number = String(settings.whatsapp_number).replace(/\D/g, "");
+
+          if (number.length >= 10 && number.length <= 15) {
+            whatsappLink.href = "https://wa.me/" + number;
+          }
+        }
+
+      } catch (error) {
+        console.error("Error al cargar redes sociales:", error);
+        // Si falla Supabase, se conservan los enlaces de respaldo.
+      }
+    }
+
+    /*
+      CARGAR FOTOGRAFÍA
+    */
 
     async function loadPhoto() {
       const params = new URLSearchParams(window.location.search);
@@ -431,6 +513,10 @@
       }
     }
 
+    /*
+      DESCARGAR FOTOGRAFÍA
+    */
+
     downloadButton.addEventListener("click", async () => {
       if (!photoUrl) return;
 
@@ -473,6 +559,12 @@
       }
     });
 
+    /*
+      INICIAR FUNCIONES
+      Cada una funciona de manera independiente.
+    */
+
+    loadSocialLinks();
     loadPhoto();
   </script>
 
