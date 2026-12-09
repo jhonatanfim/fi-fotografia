@@ -233,7 +233,6 @@ button:disabled{
   <div class="tabContent active" id="newSection">
 
     <div class="panel">
-
       <h2>Nueva entrega</h2>
 
       <p class="small">
@@ -241,7 +240,6 @@ button:disabled{
       </p>
 
       <input id="clientName" type="text" placeholder="Nombre del cliente">
-
       <input id="photoFile" type="file" accept="image/*">
 
       <button id="uploadButton">
@@ -249,11 +247,9 @@ button:disabled{
       </button>
 
       <div id="status"></div>
-
     </div>
 
     <div class="panel" id="result">
-
       <h2>Entrega creada correctamente</h2>
 
       <p class="small">Enlace individual del cliente:</p>
@@ -269,7 +265,6 @@ button:disabled{
       <button class="secondary" id="newButton">
         Nueva entrega
       </button>
-
     </div>
 
   </div>
@@ -277,7 +272,6 @@ button:disabled{
   <div class="tabContent" id="historySection">
 
     <div class="panel">
-
       <h2>Historial de entregas</h2>
 
       <p class="small">
@@ -300,7 +294,6 @@ button:disabled{
       </button>
 
       <div id="historyList"></div>
-
     </div>
 
   </div>
@@ -493,7 +486,6 @@ function getClientCounts(){
 async function loadHistory(){
 
   historyList.textContent="Cargando historial...";
-
   historyCount.textContent="";
 
   const authorized=await verifyAdmin();
@@ -562,7 +554,6 @@ function renderHistory(){
   filtered.forEach(item=>{
 
     const card=document.createElement("div");
-
     card.className="delivery";
 
     /* NOMBRE DEL CLIENTE */
@@ -618,15 +609,10 @@ function renderHistory(){
     copy.addEventListener("click",async()=>{
 
       try{
-
         await navigator.clipboard.writeText(clientUrl);
-
         copy.textContent="¡Enlace copiado!";
-
       }catch{
-
         copy.textContent="No se pudo copiar";
-
       }
 
     });
@@ -660,7 +646,6 @@ function renderHistory(){
       try{
 
         downloadQR.disabled=true;
-
         downloadQR.textContent="Preparando tarjeta...";
 
         const qrUrl=
@@ -674,7 +659,6 @@ function renderHistory(){
         }
 
         const qrBlob=await response.blob();
-
         const qrImage=await createImageBitmap(qrBlob);
 
         const canvas=document.createElement("canvas");
@@ -744,7 +728,6 @@ function renderHistory(){
           }
 
           const imageUrl=URL.createObjectURL(blob);
-
           const a=document.createElement("a");
 
           a.href=imageUrl;
@@ -810,36 +793,84 @@ function renderHistory(){
           );
         }
 
-        /* PRIMERO ELIMINAR ARCHIVO */
+        /* OBTENER CARPETA Y NOMBRE DEL ARCHIVO */
+
+        const storagePath=item.storage_path;
+
+        const lastSlash=storagePath.lastIndexOf("/");
+
+        const folder=storagePath.substring(0,lastSlash);
+        const fileName=storagePath.substring(lastSlash+1);
+
+        if(!folder || !fileName){
+          throw new Error(
+            "La ruta de la fotografía no tiene un formato válido."
+          );
+        }
+
+        /* PRIMERO ELIMINAR ARCHIVO DE STORAGE */
 
         const {error:storageError}=await supabase.storage
           .from("fotografias")
-          .remove([item.storage_path]);
+          .remove([storagePath]);
 
         if(storageError){
           throw new Error(
-            "No se pudo eliminar la fotografía. El registro se conservó. "+
+            "Supabase rechazó la eliminación de la fotografía: "+
             storageError.message
           );
         }
 
+        /* COMPROBAR QUE EL ARCHIVO YA NO EXISTA */
+
+        deleteButton.textContent="Verificando eliminación...";
+
+        const {data:remaining,error:checkError}=await supabase.storage
+          .from("fotografias")
+          .list(folder,{
+            search:fileName,
+            limit:100
+          });
+
+        if(checkError){
+          throw new Error(
+            "No se pudo verificar si la fotografía fue eliminada. "+
+            "El registro se conservó. "+checkError.message
+          );
+        }
+
+        const fileStillExists=(remaining || []).some(
+          file=>file.name===fileName
+        );
+
+        if(fileStillExists){
+          throw new Error(
+            "La fotografía todavía aparece en Storage. "+
+            "No se eliminó el registro de la entrega."
+          );
+        }
+
+        /* SOLO SI EL ARCHIVO YA NO EXISTE, BORRAR EL REGISTRO */
+
         deleteButton.textContent="Eliminando registro...";
 
-        /* DESPUÉS ELIMINAR REGISTRO */
-
-        const {error:deleteError}=await supabase
+        const {data:deletedRows,error:deleteError}=await supabase
           .from("entregas")
           .delete()
-          .eq("token",item.token);
+          .eq("token",item.token)
+          .select("token");
 
         if(deleteError){
-
           throw new Error(
-            "La fotografía fue eliminada, pero no se pudo borrar el registro. "+
-            "Actualiza el historial y revisa esta entrega. "+
+            "La fotografía fue eliminada, pero no se pudo borrar el registro: "+
             deleteError.message
           );
+        }
 
+        if(!deletedRows || deletedRows.length===0){
+          throw new Error(
+            "La fotografía fue eliminada, pero no se confirmó la eliminación del registro."
+          );
         }
 
         alert("La entrega de "+clientName+" fue eliminada correctamente.");
@@ -877,9 +908,7 @@ function renderHistory(){
 /* BUSCADOR EN TIEMPO REAL */
 
 searchHistory.addEventListener("input",()=>{
-
   renderHistory();
-
 });
 
 /* INICIAR SESIÓN */
@@ -887,7 +916,6 @@ searchHistory.addEventListener("input",()=>{
 document.getElementById("loginButton").addEventListener("click",async()=>{
 
   const email=document.getElementById("email").value.trim();
-
   const password=document.getElementById("password").value;
 
   loginStatus.textContent="Verificando acceso...";
@@ -898,10 +926,8 @@ document.getElementById("loginButton").addEventListener("click",async()=>{
   });
 
   if(error){
-
     loginStatus.textContent=
       "No se pudo iniciar sesión: "+error.message;
-
     return;
   }
 
@@ -920,7 +946,6 @@ document.getElementById("uploadButton").addEventListener("click",async()=>{
   const button=document.getElementById("uploadButton");
 
   const file=document.getElementById("photoFile").files[0];
-
   const clientName=document.getElementById("clientName").value.trim();
 
   if(!clientName){
@@ -939,7 +964,6 @@ document.getElementById("uploadButton").addEventListener("click",async()=>{
   }
 
   button.disabled=true;
-
   status.textContent="Subiendo fotografía...";
 
   try{
@@ -1000,15 +1024,11 @@ document.getElementById("uploadButton").addEventListener("click",async()=>{
     const enviado=await sendToIPad(link,clientName);
 
     if(enviado){
-
       status.textContent=
         "¡Entrega creada y enviada al iPad correctamente!";
-
     }else{
-
       status.textContent=
         "Entrega creada correctamente, pero no se pudo enviar al iPad. Puedes intentarlo desde el Historial.";
-
     }
 
   }catch(error){
@@ -1030,15 +1050,10 @@ document.getElementById("copyButton").addEventListener("click",async()=>{
   const link=document.getElementById("deliveryLink").href;
 
   try{
-
     await navigator.clipboard.writeText(link);
-
     status.textContent="Enlace copiado correctamente.";
-
   }catch{
-
     status.textContent="No se pudo copiar automáticamente.";
-
   }
 
 });
@@ -1048,11 +1063,9 @@ document.getElementById("copyButton").addEventListener("click",async()=>{
 document.getElementById("newButton").addEventListener("click",()=>{
 
   document.getElementById("photoFile").value="";
-
   document.getElementById("clientName").value="";
 
   result.style.display="none";
-
   status.textContent="";
 
 });
@@ -1062,11 +1075,9 @@ document.getElementById("newButton").addEventListener("click",()=>{
 document.getElementById("newTab").addEventListener("click",()=>{
 
   document.getElementById("newTab").classList.add("active");
-
   document.getElementById("historyTab").classList.remove("active");
 
   document.getElementById("newSection").classList.add("active");
-
   document.getElementById("historySection").classList.remove("active");
 
 });
@@ -1076,11 +1087,9 @@ document.getElementById("newTab").addEventListener("click",()=>{
 document.getElementById("historyTab").addEventListener("click",async()=>{
 
   document.getElementById("historyTab").classList.add("active");
-
   document.getElementById("newTab").classList.remove("active");
 
   document.getElementById("historySection").classList.add("active");
-
   document.getElementById("newSection").classList.remove("active");
 
   await loadHistory();
@@ -1130,7 +1139,6 @@ document.getElementById("clearIPadButton").addEventListener("click",async()=>{
   }catch(error){
 
     alert("No se pudo limpiar el iPad: "+error.message);
-
     button.textContent="Limpiar pantalla del iPad";
 
   }finally{
@@ -1148,7 +1156,6 @@ document.getElementById("logoutButton").addEventListener("click",async()=>{
   await supabase.auth.signOut();
 
   dashboard.style.display="none";
-
   loginPanel.style.display="block";
 
   loginStatus.textContent="Sesión cerrada.";
@@ -1160,11 +1167,8 @@ document.getElementById("logoutButton").addEventListener("click",async()=>{
 supabase.auth.onAuthStateChange(event=>{
 
   if(event==="SIGNED_OUT"){
-
     dashboard.style.display="none";
-
     loginPanel.style.display="block";
-
   }
 
 });
