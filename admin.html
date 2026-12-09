@@ -229,30 +229,106 @@ async function loadHistory(){
         copy.textContent="No se pudo copiar";
       }
     });
+
 const downloadQR=document.createElement("button");
 downloadQR.className="secondary";
-downloadQR.textContent="Descargar QR";
+downloadQR.textContent="Descargar tarjeta FI";
 
 downloadQR.addEventListener("click",async()=>{
   try{
-    const qrUrl="https://api.qrserver.com/v1/create-qr-code/?size=500x500&data="+
+    downloadQR.disabled=true;
+    downloadQR.textContent="Preparando tarjeta...";
+
+    const qrUrl="https://api.qrserver.com/v1/create-qr-code/?size=700x700&data="+
       encodeURIComponent(clientUrl);
 
     const response=await fetch(qrUrl);
-
     if(!response.ok) throw new Error("No se pudo obtener el QR");
 
-    const blob=await response.blob();
-    const imageUrl=URL.createObjectURL(blob);
+    const qrBlob=await response.blob();
+    const qrImage=await createImageBitmap(qrBlob);
 
-    const a=document.createElement("a");
-    a.href=imageUrl;
-    a.download="FI-Fotografia-QR.png";
-    a.click();
+    const canvas=document.createElement("canvas");
+    canvas.width=1080;
+    canvas.height=1350;
 
-    URL.revokeObjectURL(imageUrl);
+    const ctx=canvas.getContext("2d");
+
+    // Fondo negro
+    ctx.fillStyle="#101010";
+    ctx.fillRect(0,0,1080,1350);
+
+    // Marco elegante
+    ctx.strokeStyle="#777";
+    ctx.lineWidth=2;
+    ctx.strokeRect(55,55,970,1240);
+
+    // Marca
+    ctx.textAlign="center";
+    ctx.fillStyle="#ffffff";
+    ctx.font="bold 58px Arial";
+    ctx.fillText("FI FOTOGRAFIA",540,190);
+
+    ctx.fillStyle="#999999";
+    ctx.font="22px Arial";
+    ctx.fillText("CAPTURANDO MOMENTOS",540,235);
+
+    // Separador
+    ctx.strokeStyle="#555555";
+    ctx.beginPath();
+    ctx.moveTo(230,285);
+    ctx.lineTo(850,285);
+    ctx.stroke();
+
+    // Nombre del cliente
+    ctx.fillStyle="#ffffff";
+    ctx.font="30px Arial";
+    ctx.fillText("UNA ENTREGA ESPECIAL PARA",540,365);
+
+    let client=item.nombre_cliente || "Cliente";
+    ctx.font="bold 42px Arial";
+
+    while(ctx.measureText(client).width>850 && ctx.font!=="bold 24px Arial"){
+      ctx.font="bold "+(parseInt(ctx.font.match(/\d+/)[0])-2)+"px Arial";
+    }
+
+    ctx.fillText(client,540,430);
+
+    // Fondo blanco del QR
+    ctx.fillStyle="#ffffff";
+    ctx.fillRect(240,490,600,600);
+
+    // Código QR
+    ctx.drawImage(qrImage,270,520,540,540);
+
+    // Instrucciones
+    ctx.fillStyle="#ffffff";
+    ctx.font="28px Arial";
+    ctx.fillText("ESCANEA PARA VER TU FOTOGRAFÍA",540,1170);
+
+    ctx.fillStyle="#999999";
+    ctx.font="22px Arial";
+    ctx.fillText("Abre tu enlace y descarga tu recuerdo",540,1215);
+
+    // Descargar tarjeta
+    canvas.toBlob(blob=>{
+      if(!blob) throw new Error("No se pudo crear la tarjeta");
+
+      const imageUrl=URL.createObjectURL(blob);
+      const a=document.createElement("a");
+
+      a.href=imageUrl;
+      a.download="FI-Fotografia-"+client.replace(/[^a-zA-Z0-9_-]/g,"_")+".png";
+      a.click();
+
+      setTimeout(()=>URL.revokeObjectURL(imageUrl),2000);
+    },"image/png");
+
   }catch(error){
-    alert("No se pudo descargar el QR: "+error.message);
+    alert("No se pudo generar la tarjeta: "+error.message);
+  }finally{
+    downloadQR.disabled=false;
+    downloadQR.textContent="Descargar tarjeta FI";
   }
 });
     card.append(name,date,link,copy,downloadQR);
