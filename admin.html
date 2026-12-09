@@ -229,8 +229,33 @@ async function loadHistory(){
         copy.textContent="No se pudo copiar";
       }
     });
+const downloadQR=document.createElement("button");
+downloadQR.className="secondary";
+downloadQR.textContent="Descargar QR";
 
-    card.append(name,date,link,copy);
+downloadQR.addEventListener("click",async()=>{
+  try{
+    const qrUrl="https://api.qrserver.com/v1/create-qr-code/?size=500x500&data="+
+      encodeURIComponent(clientUrl);
+
+    const response=await fetch(qrUrl);
+
+    if(!response.ok) throw new Error("No se pudo obtener el QR");
+
+    const blob=await response.blob();
+    const imageUrl=URL.createObjectURL(blob);
+
+    const a=document.createElement("a");
+    a.href=imageUrl;
+    a.download="FI-Fotografia-QR.png";
+    a.click();
+
+    URL.revokeObjectURL(imageUrl);
+  }catch(error){
+    alert("No se pudo descargar el QR: "+error.message);
+  }
+});
+    card.append(name,date,link,copy,downloadQR);
     list.appendChild(card);
   });
 }
