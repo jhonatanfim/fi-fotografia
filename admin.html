@@ -9,71 +9,193 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
-  margin:0;background:#101010;color:#f5f5f5;
-  font-family:Arial,sans-serif;min-height:100vh
+  margin:0;
+  background:#101010;
+  color:#f5f5f5;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
 }
-.container{width:min(850px,92%);margin:40px auto}
-h1{text-align:center;letter-spacing:5px;font-size:27px}
+
+.container{
+  width:min(850px,92%);
+  margin:40px auto;
+}
+
+h1{
+  text-align:center;
+  letter-spacing:5px;
+  font-size:27px;
+}
+
 .subtitle{
-  text-align:center;color:#999;letter-spacing:3px;
-  font-size:11px;margin-bottom:35px
+  text-align:center;
+  color:#999;
+  letter-spacing:3px;
+  font-size:11px;
+  margin-bottom:35px;
 }
+
 .panel{
-  background:#191919;border:1px solid #333;
-  border-radius:12px;padding:24px;margin-bottom:20px
+  background:#191919;
+  border:1px solid #333;
+  border-radius:12px;
+  padding:24px;
+  margin-bottom:20px;
 }
-h2{font-size:18px;font-weight:500;margin-top:0}
+
+h2{
+  font-size:18px;
+  font-weight:500;
+  margin-top:0;
+}
+
 input{
-  width:100%;padding:14px;margin:9px 0;
-  background:#101010;border:1px solid #444;
-  border-radius:6px;color:white
+  width:100%;
+  padding:14px;
+  margin:9px 0;
+  background:#101010;
+  border:1px solid #444;
+  border-radius:6px;
+  color:white;
 }
+
 input[type=file]{padding:12px}
+
 button{
-  width:100%;padding:14px;margin-top:12px;
-  border:0;border-radius:6px;background:#eee;
-  color:#111;font-weight:bold;cursor:pointer
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border:0;
+  border-radius:6px;
+  background:#eee;
+  color:#111;
+  font-weight:bold;
+  cursor:pointer;
 }
-button:disabled{opacity:.5;cursor:wait}
+
+button:disabled{
+  opacity:.5;
+  cursor:wait;
+}
+
 .secondary{
-  background:#292929;color:white;border:1px solid #444
+  background:#292929;
+  color:white;
+  border:1px solid #444;
 }
+
 .ipad-button{
-  background:#eee;color:#111;border:1px solid #aaa
+  background:#eee;
+  color:#111;
+  border:1px solid #aaa;
 }
+
 .clear-button{
-  background:#292929;color:#fff;border:1px solid #777
+  background:#292929;
+  color:#fff;
+  border:1px solid #777;
 }
+
 #loginStatus,#status{
-  color:#bbb;font-size:14px;line-height:1.5;
-  margin-top:15px;white-space:pre-wrap
+  color:#bbb;
+  font-size:14px;
+  line-height:1.5;
+  margin-top:15px;
+  white-space:pre-wrap;
 }
+
 #dashboard,#result{display:none}
-#result{text-align:center;margin-top:20px}
-#deliveryLink{color:#ddd;word-break:break-all}
-#qr{
-  display:block;width:200px;height:200px;
-  background:white;padding:8px;margin:20px auto
+
+#result{
+  text-align:center;
+  margin-top:20px;
 }
-.small{color:#888;font-size:12px}
-.tabs{display:flex;gap:10px;margin-bottom:18px}
+
+#deliveryLink{
+  color:#ddd;
+  word-break:break-all;
+}
+
+#qr{
+  display:block;
+  width:200px;
+  height:200px;
+  background:white;
+  padding:8px;
+  margin:20px auto;
+}
+
+.small{
+  color:#888;
+  font-size:12px;
+}
+
+.tabs{
+  display:flex;
+  gap:10px;
+  margin-bottom:18px;
+}
+
 .tabs button{margin:0}
-.tabs button.active{background:#eee;color:#111}
+
+.tabs button.active{
+  background:#eee;
+  color:#111;
+}
+
 .tabContent{display:none}
 .tabContent.active{display:block}
+
 .delivery{
-  border-top:1px solid #333;padding:16px 0;
-  display:flex;flex-direction:column;gap:8px
+  border-top:1px solid #333;
+  padding:16px 0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
 }
+
 .delivery:first-child{border-top:0}
-.delivery a{color:#ddd;word-break:break-all;font-size:13px}
-.delivery .date{color:#888;font-size:12px}
-.delivery button{max-width:220px;margin-top:4px}
+
+.delivery a{
+  color:#ddd;
+  word-break:break-all;
+  font-size:13px;
+}
+
+.delivery .date{
+  color:#888;
+  font-size:12px;
+}
+
+.delivery button{
+  max-width:220px;
+  margin-top:4px;
+}
+
+#historyCount{
+  margin:8px 0 12px;
+  color:#aaa;
+}
+
+.empty-history{
+  color:#888;
+  font-size:13px;
+  padding:15px 0;
+}
+
+@media(max-width:600px){
+  .container{margin:25px auto}
+  .panel{padding:18px}
+  .tabs{gap:7px}
+  .tabs button{font-size:12px;padding:12px 6px}
+}
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
 <h1>FI FOTOGRAFIA</h1>
@@ -81,9 +203,12 @@ button:disabled{opacity:.5;cursor:wait}
 
 <section class="panel" id="loginPanel">
   <h2>Acceso de administrador</h2>
+
   <input id="email" type="email" placeholder="Correo electrónico">
   <input id="password" type="password" placeholder="Contraseña">
+
   <button id="loginButton">Iniciar sesión</button>
+
   <div id="loginStatus"></div>
 </section>
 
@@ -95,46 +220,94 @@ button:disabled{opacity:.5;cursor:wait}
   </div>
 
   <div class="tabContent active" id="newSection">
+
     <div class="panel">
+
       <h2>Nueva entrega</h2>
-      <p class="small">Ingresa el nombre del cliente y selecciona su fotografía.</p>
+
+      <p class="small">
+        Ingresa el nombre del cliente y selecciona su fotografía.
+      </p>
 
       <input id="clientName" type="text" placeholder="Nombre del cliente">
+
       <input id="photoFile" type="file" accept="image/*">
 
-      <button id="uploadButton">Subir fotografía y generar entrega</button>
+      <button id="uploadButton">
+        Subir fotografía y generar entrega
+      </button>
+
       <div id="status"></div>
+
     </div>
 
     <div class="panel" id="result">
+
       <h2>Entrega creada correctamente</h2>
+
       <p class="small">Enlace individual del cliente:</p>
-      <p><a id="deliveryLink" target="_blank" rel="noopener"></a></p>
+
+      <p>
+        <a id="deliveryLink" target="_blank" rel="noopener"></a>
+      </p>
+
       <img id="qr" alt="Código QR de la entrega">
+
       <button id="copyButton">Copiar enlace</button>
-      <button class="secondary" id="newButton">Nueva entrega</button>
+
+      <button class="secondary" id="newButton">
+        Nueva entrega
+      </button>
+
     </div>
+
   </div>
 
   <div class="tabContent" id="historySection">
+
     <div class="panel">
+
       <h2>Historial de entregas</h2>
-      <p class="small">Aquí aparecerán las fotografías que hayas registrado.</p>
-      <button id="refreshButton" class="secondary">Actualizar historial</button>
+
+      <p class="small">
+        Busca las entregas por nombre del cliente.
+      </p>
+
+      <input
+        id="searchHistory"
+        type="search"
+        placeholder="Buscar cliente..."
+        autocomplete="off"
+      >
+
+      <p id="historyCount" class="small">
+        Cargando historial...
+      </p>
+
+      <button id="refreshButton" class="secondary">
+        Actualizar historial
+      </button>
+
       <div id="historyList"></div>
+
     </div>
+
   </div>
 
   <button class="clear-button" id="clearIPadButton">
     Limpiar pantalla del iPad
   </button>
 
-  <button class="secondary" id="logoutButton">Cerrar sesión</button>
+  <button class="secondary" id="logoutButton">
+    Cerrar sesión
+  </button>
+
 </section>
 
 </div>
 
 <script type="module">
+
 import { createClient } from
 "https://esm.sh/@supabase/supabase-js@2";
 
@@ -158,11 +331,21 @@ const PHOTO_QR_KEY =
 
 const photoQrDb = createClient(PHOTO_QR_URL,PHOTO_QR_KEY);
 
+/* ELEMENTOS */
+
 const loginPanel=document.getElementById("loginPanel");
 const dashboard=document.getElementById("dashboard");
 const loginStatus=document.getElementById("loginStatus");
 const status=document.getElementById("status");
 const result=document.getElementById("result");
+
+const historyList=document.getElementById("historyList");
+const historyCount=document.getElementById("historyCount");
+const searchHistory=document.getElementById("searchHistory");
+
+/* DATOS DEL HISTORIAL */
+
+let historyData=[];
 
 /* VERIFICAR ADMINISTRADOR */
 
@@ -183,21 +366,29 @@ async function verifyAdmin(){
     .maybeSingle();
 
   if(error || !data){
+
     await supabase.auth.signOut();
-    loginStatus.textContent="Esta cuenta no tiene autorización de administrador.";
+
+    loginStatus.textContent=
+      "Esta cuenta no tiene autorización de administrador.";
+
     return false;
   }
 
   loginPanel.style.display="none";
   dashboard.style.display="block";
+
   return true;
 }
 
 /* CREAR ENLACE INDIVIDUAL */
 
 function makeClientLink(token){
+
   const url=new URL("./",window.location.href);
+
   url.searchParams.set("foto",token);
+
   return url.toString();
 }
 
@@ -232,10 +423,15 @@ async function sendToIPad(clientUrl,clientName,button=null){
   }catch(error){
 
     if(button){
+
       alert("No se pudo enviar al iPad: "+error.message);
+
       button.textContent="Mostrar en iPad";
+
     }else{
-      status.textContent="Entrega creada, pero no se pudo enviar al iPad: "+error.message;
+
+      status.textContent=
+        "Entrega creada, pero no se pudo enviar al iPad: "+error.message;
     }
 
     return false;
@@ -249,14 +445,16 @@ async function sendToIPad(clientUrl,clientName,button=null){
   }
 }
 
-/* CARGAR HISTORIAL */
+/* CARGAR HISTORIAL DESDE SUPABASE */
 
 async function loadHistory(){
 
-  const list=document.getElementById("historyList");
-  list.textContent="Cargando historial...";
+  historyList.textContent="Cargando historial...";
+
+  historyCount.textContent="";
 
   const authorized=await verifyAdmin();
+
   if(!authorized)return;
 
   const {data,error}=await supabase
@@ -265,33 +463,98 @@ async function loadHistory(){
     .order("created_at",{ascending:false});
 
   if(error){
-    list.textContent="No se pudo cargar el historial: "+error.message;
+
+    historyList.textContent=
+      "No se pudo cargar el historial: "+error.message;
+
     return;
   }
 
-  list.replaceChildren();
+  historyData=data || [];
 
-  if(!data || data.length===0){
-    list.textContent="Todavía no hay entregas registradas.";
+  renderHistory();
+
+}
+
+/* NORMALIZAR TEXTO PARA BUSQUEDA */
+
+function normalizeText(text){
+
+  return String(text || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase()
+    .trim();
+
+}
+
+/* MOSTRAR HISTORIAL Y FILTRAR CLIENTES */
+
+function renderHistory(){
+
+  historyList.replaceChildren();
+
+  const search=normalizeText(searchHistory.value);
+
+  const filtered=historyData.filter(item=>{
+
+    const name=normalizeText(
+      item.nombre_cliente || "Sin nombre registrado"
+    );
+
+    return name.includes(search);
+
+  });
+
+  historyCount.textContent=
+    filtered.length+" de "+historyData.length+
+    " entregas encontradas";
+
+  if(historyData.length===0){
+
+    historyList.innerHTML=
+      '<div class="empty-history">Todavía no hay entregas registradas.</div>';
+
     return;
   }
 
-  data.forEach(item=>{
+  if(filtered.length===0){
+
+    historyList.innerHTML=
+      '<div class="empty-history">No se encontraron clientes con ese nombre.</div>';
+
+    return;
+  }
+
+  filtered.forEach(item=>{
 
     const card=document.createElement("div");
+
     card.className="delivery";
 
+    /* NOMBRE DEL CLIENTE */
+
     const name=document.createElement("strong");
-    name.textContent=item.nombre_cliente || "Sin nombre registrado";
+
+    name.textContent=
+      item.nombre_cliente || "Sin nombre registrado";
+
+    /* FECHA */
 
     const date=document.createElement("span");
+
     date.className="date";
+
     date.textContent=item.created_at
       ? new Date(item.created_at).toLocaleString("es-MX")
       : "Fecha no disponible";
 
+    /* ENLACE */
+
     const link=document.createElement("a");
+
     const clientUrl=makeClientLink(item.token);
+
     link.href=clientUrl;
     link.textContent="Abrir entrega";
     link.target="_blank";
@@ -300,16 +563,22 @@ async function loadHistory(){
     /* COPIAR ENLACE */
 
     const copy=document.createElement("button");
+
     copy.className="secondary";
     copy.textContent="Copiar enlace";
 
     copy.addEventListener("click",async()=>{
 
       try{
+
         await navigator.clipboard.writeText(clientUrl);
+
         copy.textContent="¡Enlace copiado!";
+
       }catch{
+
         copy.textContent="No se pudo copiar";
+
       }
 
     });
@@ -317,20 +586,24 @@ async function loadHistory(){
     /* MOSTRAR EN IPAD */
 
     const showIPad=document.createElement("button");
+
     showIPad.className="ipad-button";
     showIPad.textContent="Mostrar en iPad";
 
     showIPad.addEventListener("click",()=>{
+
       sendToIPad(
         clientUrl,
         item.nombre_cliente || "Cliente",
         showIPad
       );
+
     });
 
     /* DESCARGAR TARJETA FI */
 
     const downloadQR=document.createElement("button");
+
     downloadQR.className="secondary";
     downloadQR.textContent="Descargar tarjeta FI";
 
@@ -339,40 +612,53 @@ async function loadHistory(){
       try{
 
         downloadQR.disabled=true;
+
         downloadQR.textContent="Preparando tarjeta...";
 
-        const qrUrl="https://api.qrserver.com/v1/create-qr-code/?size=700x700&data="+
+        const qrUrl=
+          "https://api.qrserver.com/v1/create-qr-code/?size=700x700&data="+
           encodeURIComponent(clientUrl);
 
         const response=await fetch(qrUrl);
-        if(!response.ok) throw new Error("No se pudo obtener el QR");
+
+        if(!response.ok){
+          throw new Error("No se pudo obtener el QR");
+        }
 
         const qrBlob=await response.blob();
+
         const qrImage=await createImageBitmap(qrBlob);
 
         const canvas=document.createElement("canvas");
+
         canvas.width=1080;
         canvas.height=1350;
 
         const ctx=canvas.getContext("2d");
 
         ctx.fillStyle="#101010";
+
         ctx.fillRect(0,0,1080,1350);
 
         ctx.strokeStyle="#777";
         ctx.lineWidth=2;
+
         ctx.strokeRect(55,55,970,1240);
 
         ctx.textAlign="center";
+
         ctx.fillStyle="#ffffff";
         ctx.font="bold 58px Arial";
+
         ctx.fillText("FI FOTOGRAFIA",540,190);
 
         ctx.fillStyle="#999999";
         ctx.font="22px Arial";
+
         ctx.fillText("CAPTURANDO MOMENTOS",540,235);
 
         ctx.strokeStyle="#555555";
+
         ctx.beginPath();
         ctx.moveTo(230,285);
         ctx.lineTo(850,285);
@@ -380,45 +666,61 @@ async function loadHistory(){
 
         ctx.fillStyle="#ffffff";
         ctx.font="30px Arial";
+
         ctx.fillText("UNA ENTREGA ESPECIAL PARA",540,365);
 
         let client=item.nombre_cliente || "Cliente";
+
         let fontSize=42;
 
         ctx.font="bold "+fontSize+"px Arial";
 
         while(ctx.measureText(client).width>850 && fontSize>24){
+
           fontSize-=2;
+
           ctx.font="bold "+fontSize+"px Arial";
+
         }
 
         ctx.fillText(client,540,430);
 
         ctx.fillStyle="#ffffff";
+
         ctx.fillRect(240,490,600,600);
 
         ctx.drawImage(qrImage,270,520,540,540);
 
         ctx.fillStyle="#ffffff";
         ctx.font="28px Arial";
+
         ctx.fillText("ESCANEA PARA VER TU FOTOGRAFÍA",540,1170);
 
         ctx.fillStyle="#999999";
         ctx.font="22px Arial";
+
         ctx.fillText("Abre tu enlace y descarga tu recuerdo",540,1215);
 
         canvas.toBlob(blob=>{
 
           if(!blob){
+
             alert("No se pudo crear la tarjeta.");
+
             return;
           }
 
           const imageUrl=URL.createObjectURL(blob);
+
           const a=document.createElement("a");
 
           a.href=imageUrl;
-          a.download="FI-Fotografia-"+client.replace(/[^a-zA-Z0-9_-]/g,"_")+".png";
+
+          a.download=
+            "FI-Fotografia-"+
+            client.replace(/[^a-zA-Z0-9_-]/g,"_")+
+            ".png";
+
           a.click();
 
           setTimeout(()=>URL.revokeObjectURL(imageUrl),2000);
@@ -432,38 +734,64 @@ async function loadHistory(){
       }finally{
 
         downloadQR.disabled=false;
+
         downloadQR.textContent="Descargar tarjeta FI";
 
       }
 
     });
 
-    card.append(name,date,link,copy,showIPad,downloadQR);
-    list.appendChild(card);
+    card.append(
+      name,
+      date,
+      link,
+      copy,
+      showIPad,
+      downloadQR
+    );
+
+    historyList.appendChild(card);
 
   });
 
 }
+
+/* BUSCADOR EN TIEMPO REAL */
+
+searchHistory.addEventListener("input",()=>{
+
+  renderHistory();
+
+});
 
 /* INICIAR SESIÓN */
 
 document.getElementById("loginButton").addEventListener("click",async()=>{
 
   const email=document.getElementById("email").value.trim();
+
   const password=document.getElementById("password").value;
 
   loginStatus.textContent="Verificando acceso...";
 
-  const {error}=await supabase.auth.signInWithPassword({email,password});
+  const {error}=await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
 
   if(error){
-    loginStatus.textContent="No se pudo iniciar sesión: "+error.message;
+
+    loginStatus.textContent=
+      "No se pudo iniciar sesión: "+error.message;
+
     return;
   }
 
   const authorized=await verifyAdmin();
 
-  if(authorized)loginStatus.textContent="";
+  if(authorized){
+    loginStatus.textContent="";
+  }
 
 });
 
@@ -472,31 +800,43 @@ document.getElementById("loginButton").addEventListener("click",async()=>{
 document.getElementById("uploadButton").addEventListener("click",async()=>{
 
   const button=document.getElementById("uploadButton");
+
   const file=document.getElementById("photoFile").files[0];
+
   const clientName=document.getElementById("clientName").value.trim();
 
   if(!clientName){
+
     status.textContent="Escribe el nombre del cliente.";
+
     return;
   }
 
   if(!file){
+
     status.textContent="Primero selecciona una fotografía.";
+
     return;
   }
 
   if(!file.type.startsWith("image/")){
+
     status.textContent="Selecciona un archivo de imagen válido.";
+
     return;
   }
 
   button.disabled=true;
+
   status.textContent="Subiendo fotografía...";
 
   try{
 
     const authorized=await verifyAdmin();
-    if(!authorized)throw new Error("Tu sesión no está autorizada.");
+
+    if(!authorized){
+      throw new Error("Tu sesión no está autorizada.");
+    }
 
     const extension=file.name.includes(".")
       ? file.name.split(".").pop().toLowerCase()
@@ -535,6 +875,7 @@ document.getElementById("uploadButton").addEventListener("click",async()=>{
     const link=makeClientLink(delivery.token);
 
     document.getElementById("deliveryLink").href=link;
+
     document.getElementById("deliveryLink").textContent=link;
 
     document.getElementById("qr").src=
@@ -550,9 +891,15 @@ document.getElementById("uploadButton").addEventListener("click",async()=>{
     const enviado=await sendToIPad(link,clientName);
 
     if(enviado){
-      status.textContent="¡Entrega creada y enviada al iPad correctamente!";
+
+      status.textContent=
+        "¡Entrega creada y enviada al iPad correctamente!";
+
     }else{
-      status.textContent="Entrega creada correctamente, pero no se pudo enviar al iPad. Puedes intentarlo desde el Historial.";
+
+      status.textContent=
+        "Entrega creada correctamente, pero no se pudo enviar al iPad. Puedes intentarlo desde el Historial.";
+
     }
 
   }catch(error){
@@ -574,10 +921,15 @@ document.getElementById("copyButton").addEventListener("click",async()=>{
   const link=document.getElementById("deliveryLink").href;
 
   try{
+
     await navigator.clipboard.writeText(link);
+
     status.textContent="Enlace copiado correctamente.";
+
   }catch{
+
     status.textContent="No se pudo copiar automáticamente.";
+
   }
 
 });
@@ -587,8 +939,11 @@ document.getElementById("copyButton").addEventListener("click",async()=>{
 document.getElementById("newButton").addEventListener("click",()=>{
 
   document.getElementById("photoFile").value="";
+
   document.getElementById("clientName").value="";
+
   result.style.display="none";
+
   status.textContent="";
 
 });
@@ -598,8 +953,11 @@ document.getElementById("newButton").addEventListener("click",()=>{
 document.getElementById("newTab").addEventListener("click",()=>{
 
   document.getElementById("newTab").classList.add("active");
+
   document.getElementById("historyTab").classList.remove("active");
+
   document.getElementById("newSection").classList.add("active");
+
   document.getElementById("historySection").classList.remove("active");
 
 });
@@ -609,13 +967,18 @@ document.getElementById("newTab").addEventListener("click",()=>{
 document.getElementById("historyTab").addEventListener("click",async()=>{
 
   document.getElementById("historyTab").classList.add("active");
+
   document.getElementById("newTab").classList.remove("active");
+
   document.getElementById("historySection").classList.add("active");
+
   document.getElementById("newSection").classList.remove("active");
 
   await loadHistory();
 
 });
+
+/* ACTUALIZAR HISTORIAL */
 
 document.getElementById("refreshButton").addEventListener("click",loadHistory);
 
@@ -632,6 +995,7 @@ document.getElementById("clearIPadButton").addEventListener("click",async()=>{
   if(!confirmar)return;
 
   button.disabled=true;
+
   button.textContent="Limpiando pantalla...";
 
   try{
@@ -658,6 +1022,7 @@ document.getElementById("clearIPadButton").addEventListener("click",async()=>{
   }catch(error){
 
     alert("No se pudo limpiar el iPad: "+error.message);
+
     button.textContent="Limpiar pantalla del iPad";
 
   }finally{
@@ -675,22 +1040,32 @@ document.getElementById("logoutButton").addEventListener("click",async()=>{
   await supabase.auth.signOut();
 
   dashboard.style.display="none";
+
   loginPanel.style.display="block";
+
   loginStatus.textContent="Sesión cerrada.";
 
 });
 
+/* CAMBIOS DE SESIÓN */
+
 supabase.auth.onAuthStateChange(event=>{
 
   if(event==="SIGNED_OUT"){
+
     dashboard.style.display="none";
+
     loginPanel.style.display="block";
+
   }
 
 });
 
+/* INICIAR */
+
 verifyAdmin();
 
 </script>
+
 </body>
 </html>
