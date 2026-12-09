@@ -88,9 +88,7 @@ input{
   outline:none;
 }
 
-input:focus{
-  border-color:#aaa;
-}
+input:focus{border-color:#aaa}
 
 input[type=file]{padding:12px}
 
@@ -121,9 +119,7 @@ input[type=file]{padding:12px}
   flex-direction:column;
 }
 
-.brand{
-  padding:5px 12px 30px;
-}
+.brand{padding:5px 12px 30px}
 
 .brand h1{
   font-size:23px;
@@ -228,9 +224,7 @@ input[type=file]{padding:12px}
 .view{display:none}
 .view.active{display:block}
 
-.section-heading{
-  margin-bottom:22px;
-}
+.section-heading{margin-bottom:22px}
 
 .section-heading h3{
   font-size:19px;
@@ -348,9 +342,7 @@ input[type=file]{padding:12px}
   line-height:1.4;
 }
 
-.recent-list{
-  margin-top:12px;
-}
+.recent-list{margin-top:12px}
 
 .recent-item{
   display:flex;
@@ -518,9 +510,7 @@ input[type=file]{padding:12px}
 
 .delivery:first-child{border-top:0}
 
-.delivery strong{
-  font-size:14px;
-}
+.delivery strong{font-size:14px}
 
 .delivery a{
   color:#ccc;
@@ -585,21 +575,19 @@ input[type=file]{padding:12px}
   .topbar h2{font-size:19px}
   .topbar-brand{display:none}
 
-  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stats-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+
   .stat-card{padding:16px}
   .stat-number{font-size:27px}
 
   .panel{padding:18px}
   .quick-actions{grid-template-columns:1fr 1fr}
 
-  .history-toolbar{
-    grid-template-columns:1fr;
-  }
-
-  .history-toolbar input{
-    width:100%;
-  }
-
+  .history-toolbar{grid-template-columns:1fr}
+  .history-toolbar input{width:100%}
   .history-toolbar button{
     width:100%;
     margin-top:0;
@@ -739,6 +727,12 @@ input[type=file]{padding:12px}
               <span class="action-icon">▣</span>
               <span class="action-title">Limpiar pantalla iPad</span>
               <span class="action-description">Borrar el QR visible sin eliminar entregas.</span>
+            </button>
+
+            <button class="action-card" id="openIPadButton">
+              <span class="action-icon">↗</span>
+              <span class="action-title">Abrir pantalla iPad</span>
+              <span class="action-description">Abrir la pantalla de recepción en otra pestaña.</span>
             </button>
 
             <button class="action-card" data-go="history">
@@ -1635,6 +1629,16 @@ document.getElementById("clearIPadButton").addEventListener("click",async()=>{
       title.textContent=originalTitle;
     },2500);
   }
+});
+
+/* ABRIR PANTALLA DEL IPAD */
+
+document.getElementById("openIPadButton").addEventListener("click",()=>{
+  window.open(
+    "https://jhonatanfim.github.io/photo-qr/?screen=display",
+    "_blank",
+    "noopener"
+  );
 });
 
 /* CERRAR SESIÓN */
