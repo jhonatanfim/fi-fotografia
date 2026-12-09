@@ -39,6 +39,9 @@ button:disabled{opacity:.5;cursor:wait}
 .secondary{
   background:#292929;color:white;border:1px solid #444
 }
+.ipad-button{
+  background:#eee;color:#111;border:1px solid #aaa
+}
 #loginStatus,#status{
   color:#bbb;font-size:14px;line-height:1.5;
   margin-top:15px;white-space:pre-wrap
@@ -63,7 +66,7 @@ button:disabled{opacity:.5;cursor:wait}
 .delivery:first-child{border-top:0}
 .delivery a{color:#ddd;word-break:break-all;font-size:13px}
 .delivery .date{color:#888;font-size:12px}
-.delivery button{max-width:180px;margin-top:4px}
+.delivery button{max-width:220px;margin-top:4px}
 </style>
 </head>
 
@@ -128,6 +131,8 @@ button:disabled{opacity:.5;cursor:wait}
 import { createClient } from
 "https://esm.sh/@supabase/supabase-js@2";
 
+/* SUPABASE DE FI FOTOGRAFIA */
+
 const SUPABASE_URL =
 "https://cufvkmvnoxlqoeygjzoq.supabase.co";
 
@@ -136,13 +141,26 @@ const SUPABASE_KEY =
 
 const supabase = createClient(SUPABASE_URL,SUPABASE_KEY);
 
+/* SUPABASE DEL PROYECTO PHOTO QR */
+
+const PHOTO_QR_URL =
+"https://aozorpbscfcucpamxegp.supabase.co";
+
+const PHOTO_QR_KEY =
+"sb_publishable_16FE4M-4AdfdD6iZc2Ra3g_hVrGOTsK";
+
+const photoQrDb = createClient(PHOTO_QR_URL,PHOTO_QR_KEY);
+
 const loginPanel=document.getElementById("loginPanel");
 const dashboard=document.getElementById("dashboard");
 const loginStatus=document.getElementById("loginStatus");
 const status=document.getElementById("status");
 const result=document.getElementById("result");
 
+/* VERIFICAR ADMINISTRADOR */
+
 async function verifyAdmin(){
+
   const {data:{session}}=await supabase.auth.getSession();
 
   if(!session){
@@ -168,13 +186,52 @@ async function verifyAdmin(){
   return true;
 }
 
+/* CREAR ENLACE INDIVIDUAL */
+
 function makeClientLink(token){
   const url=new URL("./",window.location.href);
   url.searchParams.set("foto",token);
   return url.toString();
 }
 
+/* ENVIAR ENTREGA AL IPAD */
+
+async function sendToIPad(clientUrl,clientName,button){
+
+  button.disabled=true;
+  button.textContent="Enviando al iPad...";
+
+  try{
+
+    const {error}=await photoQrDb
+      .from("qr_display")
+      .upsert({
+        id:"current",
+        qr_url:clientUrl,
+        client_name:clientName || "Cliente",
+        updated_at:new Date().toISOString()
+      },{onConflict:"id"});
+
+    if(error)throw error;
+
+    button.textContent="¡Enviado al iPad!";
+
+  }catch(error){
+
+    alert("No se pudo enviar al iPad: "+error.message);
+    button.textContent="Mostrar en iPad";
+
+  }finally{
+
+    button.disabled=false;
+
+  }
+}
+
+/* CARGAR HISTORIAL */
+
 async function loadHistory(){
+
   const list=document.getElementById("historyList");
   list.textContent="Cargando historial...";
 
@@ -199,6 +256,7 @@ async function loadHistory(){
   }
 
   data.forEach(item=>{
+
     const card=document.createElement("div");
     card.className="delivery";
 
@@ -218,125 +276,158 @@ async function loadHistory(){
     link.target="_blank";
     link.rel="noopener";
 
+    /* COPIAR ENLACE */
+
     const copy=document.createElement("button");
     copy.className="secondary";
     copy.textContent="Copiar enlace";
+
     copy.addEventListener("click",async()=>{
+
       try{
         await navigator.clipboard.writeText(clientUrl);
         copy.textContent="¡Enlace copiado!";
       }catch{
         copy.textContent="No se pudo copiar";
       }
+
     });
 
-const downloadQR=document.createElement("button");
-downloadQR.className="secondary";
-downloadQR.textContent="Descargar tarjeta FI";
+    /* MOSTRAR EN IPAD */
 
-downloadQR.addEventListener("click",async()=>{
-  try{
-    downloadQR.disabled=true;
-    downloadQR.textContent="Preparando tarjeta...";
+    const showIPad=document.createElement("button");
+    showIPad.className="ipad-button";
+    showIPad.textContent="Mostrar en iPad";
 
-    const qrUrl="https://api.qrserver.com/v1/create-qr-code/?size=700x700&data="+
-      encodeURIComponent(clientUrl);
+    showIPad.addEventListener("click",()=>{
+      sendToIPad(
+        clientUrl,
+        item.nombre_cliente || "Cliente",
+        showIPad
+      );
+    });
 
-    const response=await fetch(qrUrl);
-    if(!response.ok) throw new Error("No se pudo obtener el QR");
+    /* DESCARGAR TARJETA FI */
 
-    const qrBlob=await response.blob();
-    const qrImage=await createImageBitmap(qrBlob);
-
-    const canvas=document.createElement("canvas");
-    canvas.width=1080;
-    canvas.height=1350;
-
-    const ctx=canvas.getContext("2d");
-
-    // Fondo negro
-    ctx.fillStyle="#101010";
-    ctx.fillRect(0,0,1080,1350);
-
-    // Marco elegante
-    ctx.strokeStyle="#777";
-    ctx.lineWidth=2;
-    ctx.strokeRect(55,55,970,1240);
-
-    // Marca
-    ctx.textAlign="center";
-    ctx.fillStyle="#ffffff";
-    ctx.font="bold 58px Arial";
-    ctx.fillText("FI FOTOGRAFIA",540,190);
-
-    ctx.fillStyle="#999999";
-    ctx.font="22px Arial";
-    ctx.fillText("CAPTURANDO MOMENTOS",540,235);
-
-    // Separador
-    ctx.strokeStyle="#555555";
-    ctx.beginPath();
-    ctx.moveTo(230,285);
-    ctx.lineTo(850,285);
-    ctx.stroke();
-
-    // Nombre del cliente
-    ctx.fillStyle="#ffffff";
-    ctx.font="30px Arial";
-    ctx.fillText("UNA ENTREGA ESPECIAL PARA",540,365);
-
-    let client=item.nombre_cliente || "Cliente";
-    ctx.font="bold 42px Arial";
-
-    while(ctx.measureText(client).width>850 && ctx.font!=="bold 24px Arial"){
-      ctx.font="bold "+(parseInt(ctx.font.match(/\d+/)[0])-2)+"px Arial";
-    }
-
-    ctx.fillText(client,540,430);
-
-    // Fondo blanco del QR
-    ctx.fillStyle="#ffffff";
-    ctx.fillRect(240,490,600,600);
-
-    // Código QR
-    ctx.drawImage(qrImage,270,520,540,540);
-
-    // Instrucciones
-    ctx.fillStyle="#ffffff";
-    ctx.font="28px Arial";
-    ctx.fillText("ESCANEA PARA VER TU FOTOGRAFÍA",540,1170);
-
-    ctx.fillStyle="#999999";
-    ctx.font="22px Arial";
-    ctx.fillText("Abre tu enlace y descarga tu recuerdo",540,1215);
-
-    // Descargar tarjeta
-    canvas.toBlob(blob=>{
-      if(!blob) throw new Error("No se pudo crear la tarjeta");
-
-      const imageUrl=URL.createObjectURL(blob);
-      const a=document.createElement("a");
-
-      a.href=imageUrl;
-      a.download="FI-Fotografia-"+client.replace(/[^a-zA-Z0-9_-]/g,"_")+".png";
-      a.click();
-
-      setTimeout(()=>URL.revokeObjectURL(imageUrl),2000);
-    },"image/png");
-
-  }catch(error){
-    alert("No se pudo generar la tarjeta: "+error.message);
-  }finally{
-    downloadQR.disabled=false;
+    const downloadQR=document.createElement("button");
+    downloadQR.className="secondary";
     downloadQR.textContent="Descargar tarjeta FI";
-  }
-});
-    card.append(name,date,link,copy,downloadQR);
+
+    downloadQR.addEventListener("click",async()=>{
+
+      try{
+
+        downloadQR.disabled=true;
+        downloadQR.textContent="Preparando tarjeta...";
+
+        const qrUrl="https://api.qrserver.com/v1/create-qr-code/?size=700x700&data="+
+          encodeURIComponent(clientUrl);
+
+        const response=await fetch(qrUrl);
+        if(!response.ok) throw new Error("No se pudo obtener el QR");
+
+        const qrBlob=await response.blob();
+        const qrImage=await createImageBitmap(qrBlob);
+
+        const canvas=document.createElement("canvas");
+        canvas.width=1080;
+        canvas.height=1350;
+
+        const ctx=canvas.getContext("2d");
+
+        ctx.fillStyle="#101010";
+        ctx.fillRect(0,0,1080,1350);
+
+        ctx.strokeStyle="#777";
+        ctx.lineWidth=2;
+        ctx.strokeRect(55,55,970,1240);
+
+        ctx.textAlign="center";
+        ctx.fillStyle="#ffffff";
+        ctx.font="bold 58px Arial";
+        ctx.fillText("FI FOTOGRAFIA",540,190);
+
+        ctx.fillStyle="#999999";
+        ctx.font="22px Arial";
+        ctx.fillText("CAPTURANDO MOMENTOS",540,235);
+
+        ctx.strokeStyle="#555555";
+        ctx.beginPath();
+        ctx.moveTo(230,285);
+        ctx.lineTo(850,285);
+        ctx.stroke();
+
+        ctx.fillStyle="#ffffff";
+        ctx.font="30px Arial";
+        ctx.fillText("UNA ENTREGA ESPECIAL PARA",540,365);
+
+        let client=item.nombre_cliente || "Cliente";
+        let fontSize=42;
+
+        ctx.font="bold "+fontSize+"px Arial";
+
+        while(ctx.measureText(client).width>850 && fontSize>24){
+          fontSize-=2;
+          ctx.font="bold "+fontSize+"px Arial";
+        }
+
+        ctx.fillText(client,540,430);
+
+        ctx.fillStyle="#ffffff";
+        ctx.fillRect(240,490,600,600);
+
+        ctx.drawImage(qrImage,270,520,540,540);
+
+        ctx.fillStyle="#ffffff";
+        ctx.font="28px Arial";
+        ctx.fillText("ESCANEA PARA VER TU FOTOGRAFÍA",540,1170);
+
+        ctx.fillStyle="#999999";
+        ctx.font="22px Arial";
+        ctx.fillText("Abre tu enlace y descarga tu recuerdo",540,1215);
+
+        canvas.toBlob(blob=>{
+
+          if(!blob){
+            alert("No se pudo crear la tarjeta.");
+            return;
+          }
+
+          const imageUrl=URL.createObjectURL(blob);
+          const a=document.createElement("a");
+
+          a.href=imageUrl;
+          a.download="FI-Fotografia-"+client.replace(/[^a-zA-Z0-9_-]/g,"_")+".png";
+          a.click();
+
+          setTimeout(()=>URL.revokeObjectURL(imageUrl),2000);
+
+        },"image/png");
+
+      }catch(error){
+
+        alert("No se pudo generar la tarjeta: "+error.message);
+
+      }finally{
+
+        downloadQR.disabled=false;
+        downloadQR.textContent="Descargar tarjeta FI";
+
+      }
+
+    });
+
+    card.append(name,date,link,copy,showIPad,downloadQR);
     list.appendChild(card);
+
   });
+
 }
 
+/* INICIAR SESIÓN */
+
 document.getElementById("loginButton").addEventListener("click",async()=>{
+
   const email=document.getElementById("email").value.trim();
   const password=document.getElementById("password").value;
 
@@ -350,10 +441,15 @@ document.getElementById("loginButton").addEventListener("click",async()=>{
   }
 
   const authorized=await verifyAdmin();
+
   if(authorized)loginStatus.textContent="";
+
 });
 
+/* SUBIR FOTOGRAFÍA Y CREAR ENTREGA */
+
 document.getElementById("uploadButton").addEventListener("click",async()=>{
+
   const button=document.getElementById("uploadButton");
   const file=document.getElementById("photoFile").files[0];
   const clientName=document.getElementById("clientName").value.trim();
@@ -377,6 +473,7 @@ document.getElementById("uploadButton").addEventListener("click",async()=>{
   status.textContent="Subiendo fotografía...";
 
   try{
+
     const authorized=await verifyAdmin();
     if(!authorized)throw new Error("Tu sesión no está autorizada.");
 
@@ -427,13 +524,21 @@ document.getElementById("uploadButton").addEventListener("click",async()=>{
     status.textContent="Fotografía subida y entrega registrada correctamente.";
 
   }catch(error){
+
     status.textContent="Ocurrió un error: "+error.message;
+
   }finally{
+
     button.disabled=false;
+
   }
+
 });
 
+/* COPIAR ENLACE DE NUEVA ENTREGA */
+
 document.getElementById("copyButton").addEventListener("click",async()=>{
+
   const link=document.getElementById("deliveryLink").href;
 
   try{
@@ -442,47 +547,69 @@ document.getElementById("copyButton").addEventListener("click",async()=>{
   }catch{
     status.textContent="No se pudo copiar automáticamente.";
   }
+
 });
 
+/* NUEVA ENTREGA */
+
 document.getElementById("newButton").addEventListener("click",()=>{
+
   document.getElementById("photoFile").value="";
   document.getElementById("clientName").value="";
   result.style.display="none";
   status.textContent="";
+
 });
 
+/* PESTAÑA NUEVA ENTREGA */
+
 document.getElementById("newTab").addEventListener("click",()=>{
+
   document.getElementById("newTab").classList.add("active");
   document.getElementById("historyTab").classList.remove("active");
   document.getElementById("newSection").classList.add("active");
   document.getElementById("historySection").classList.remove("active");
+
 });
 
+/* PESTAÑA HISTORIAL */
+
 document.getElementById("historyTab").addEventListener("click",async()=>{
+
   document.getElementById("historyTab").classList.add("active");
   document.getElementById("newTab").classList.remove("active");
   document.getElementById("historySection").classList.add("active");
   document.getElementById("newSection").classList.remove("active");
+
   await loadHistory();
+
 });
 
 document.getElementById("refreshButton").addEventListener("click",loadHistory);
 
+/* CERRAR SESIÓN */
+
 document.getElementById("logoutButton").addEventListener("click",async()=>{
+
   await supabase.auth.signOut();
+
   dashboard.style.display="none";
   loginPanel.style.display="block";
   loginStatus.textContent="Sesión cerrada.";
+
 });
 
 supabase.auth.onAuthStateChange(event=>{
+
   if(event==="SIGNED_OUT"){
     dashboard.style.display="none";
     loginPanel.style.display="block";
   }
+
 });
 
 verifyAdmin();
+
 </script>
 </body>
 </html>
