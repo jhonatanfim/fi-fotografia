@@ -320,6 +320,7 @@ input[type=file]{padding:12px}
   color:white;
   text-align:left;
   min-height:105px;
+  width:100%;
 }
 
 .action-card:hover{
@@ -482,12 +483,24 @@ input[type=file]{padding:12px}
 /* HISTORY */
 
 .history-toolbar{
-  display:flex;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
   gap:10px;
   align-items:center;
+  width:100%;
 }
 
-.history-toolbar input{flex:1;min-width:0}
+.history-toolbar input{
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:8px 0;
+}
+
+.history-toolbar button{
+  width:auto;
+  min-width:110px;
+}
 
 #historyCount{
   color:#999;
@@ -524,15 +537,6 @@ input[type=file]{padding:12px}
 .delivery button{
   max-width:240px;
   margin-top:4px;
-}
-
-/* IPAD */
-
-.ipad-panel{
-  border:1px solid #383838;
-  border-radius:9px;
-  padding:20px;
-  background:#202020;
 }
 
 /* RESPONSIVE */
@@ -587,8 +591,19 @@ input[type=file]{padding:12px}
 
   .panel{padding:18px}
   .quick-actions{grid-template-columns:1fr 1fr}
-  .history-toolbar{display:block}
-  .history-toolbar button{margin-top:5px}
+
+  .history-toolbar{
+    grid-template-columns:1fr;
+  }
+
+  .history-toolbar input{
+    width:100%;
+  }
+
+  .history-toolbar button{
+    width:100%;
+    margin-top:0;
+  }
 }
 
 @media(max-width:380px){
@@ -642,10 +657,6 @@ input[type=file]{padding:12px}
 
       <button class="nav-button" data-view="history">
         <span class="nav-icon">▤</span> Entregas
-      </button>
-
-      <button class="nav-button" data-view="ipad">
-        <span class="nav-icon">▣</span> Pantalla iPad
       </button>
     </nav>
 
@@ -724,10 +735,10 @@ input[type=file]{padding:12px}
               <span class="action-description">Consultar clientes y fotografías.</span>
             </button>
 
-            <button class="action-card" data-go="ipad">
+            <button class="action-card" id="clearIPadButton">
               <span class="action-icon">▣</span>
-              <span class="action-title">Pantalla iPad</span>
-              <span class="action-description">Mostrar o limpiar la pantalla.</span>
+              <span class="action-title">Limpiar pantalla iPad</span>
+              <span class="action-description">Borrar el QR visible sin eliminar entregas.</span>
             </button>
 
             <button class="action-card" data-go="history">
@@ -813,39 +824,6 @@ input[type=file]{padding:12px}
 
     </section>
 
-    <!-- IPAD -->
-    <section class="view" id="ipadView">
-
-      <div class="section-heading">
-        <h3>Pantalla de entrega</h3>
-        <p>Controla lo que se muestra actualmente en el iPad.</p>
-      </div>
-
-      <div class="panel">
-        <h3>Conexión con el iPad</h3>
-        <p class="small">
-          Al crear una entrega, FI puede enviar automáticamente el enlace y el nombre del cliente a la pantalla del iPad.
-        </p>
-
-        <div class="form-divider"></div>
-
-        <div class="ipad-panel">
-          <p class="small">PANTALLA DE RECEPCIÓN</p>
-          <p style="font-size:14px;line-height:1.7;color:#ddd">
-            Utiliza esta opción para regresar el iPad a su pantalla de espera.
-          </p>
-          <button class="clear-button" id="clearIPadButton">
-            Limpiar pantalla del iPad
-          </button>
-        </div>
-
-        <p class="small" style="margin-top:18px">
-          Esta acción no elimina fotografías ni entregas. Solamente limpia el contenido que se muestra en el iPad.
-        </p>
-      </div>
-
-    </section>
-
   </main>
 </div>
 
@@ -887,10 +865,6 @@ const viewInformation={
   history:{
     title:"Entregas y clientes",
     subtitle:"Administra tus fotografías y clientes"
-  },
-  ipad:{
-    title:"Pantalla iPad",
-    subtitle:"Control de la pantalla de recepción"
   }
 };
 
@@ -1622,6 +1596,8 @@ document.getElementById("refreshButton").addEventListener("click",loadHistory);
 
 document.getElementById("clearIPadButton").addEventListener("click",async()=>{
   const button=document.getElementById("clearIPadButton");
+  const title=button.querySelector(".action-title");
+  const originalTitle="Limpiar pantalla iPad";
 
   const confirmar=confirm(
     "¿Deseas limpiar la pantalla del iPad? Esto no eliminará ninguna fotografía ni entrega."
@@ -1630,7 +1606,7 @@ document.getElementById("clearIPadButton").addEventListener("click",async()=>{
   if(!confirmar)return;
 
   button.disabled=true;
-  button.textContent="Limpiando pantalla...";
+  title.textContent="Limpiando pantalla...";
 
   try{
     const authorized=await verifyAdmin();
@@ -1647,13 +1623,17 @@ document.getElementById("clearIPadButton").addEventListener("click",async()=>{
 
     if(error)throw error;
 
-    button.textContent="¡Pantalla del iPad limpia!";
+    title.textContent="¡Pantalla limpia!";
 
   }catch(error){
     alert("No se pudo limpiar el iPad: "+error.message);
-    button.textContent="Limpiar pantalla del iPad";
+    title.textContent=originalTitle;
   }finally{
     button.disabled=false;
+
+    setTimeout(()=>{
+      title.textContent=originalTitle;
+    },2500);
   }
 });
 
