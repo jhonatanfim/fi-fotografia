@@ -268,7 +268,7 @@ input[type=file]{padding:12px}
 }
 .form-divider{height:1px;background:#303030;margin:20px 0}
 
-/* HISTORY */
+/* HISTORIAL Y BUSCADOR */
 
 .history-toolbar{
   display:grid;
@@ -278,32 +278,53 @@ input[type=file]{padding:12px}
   width:100%;
 }
 
-.history-toolbar input{display:block;width:100%;min-width:0;margin:8px 0}
-.history-toolbar button{width:auto;min-width:110px}
+.history-toolbar input{
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:8px 0;
+}
 
-#historyCount{color:#999;font-size:12px;margin:10px 0 15px}
+.history-toolbar button{
+  width:auto;
+  min-width:110px;
+}
+
+#historyCount{
+  color:#999;
+  font-size:12px;
+  margin:10px 0 15px;
+}
+
+/* TARJETAS DE ENTREGAS */
 
 .delivery{
+  display:grid;
+  grid-template-columns:160px minmax(0,1fr);
+  grid-template-areas:
+    "preview name"
+    "preview count"
+    "preview date"
+    "preview link"
+    "edit edit"
+    "copy ipad"
+    "download download"
+    "delete delete";
+  gap:7px 18px;
+  padding:20px 0;
   border-top:1px solid #333;
-  padding:19px 0;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
+  align-items:center;
 }
-.delivery:first-child{border-top:0}
-.delivery strong{font-size:14px}
-.delivery a{color:#ccc;word-break:break-all;font-size:12px}
-.delivery .date,.delivery .client-count{color:#888;font-size:11px}
-.delivery button{max-width:240px;margin-top:4px}
 
-/* VISTA PREVIA DE FOTOGRAFÍAS */
+.delivery:first-child{border-top:0}
 
 .delivery-preview{
-  width:170px;
-  height:115px;
+  grid-area:preview;
+  width:100%;
+  height:125px;
   background:#111;
   border:1px solid #383838;
-  border-radius:8px;
+  border-radius:9px;
   overflow:hidden;
   display:flex;
   align-items:center;
@@ -323,6 +344,43 @@ input[type=file]{padding:12px}
   background:#202020;
   color:#888;
 }
+
+.delivery strong{
+  grid-area:name;
+  font-size:15px;
+  align-self:end;
+}
+
+.delivery .client-count{
+  grid-area:count;
+  color:#aaa;
+  font-size:11px;
+}
+
+.delivery .date{
+  grid-area:date;
+  color:#888;
+  font-size:11px;
+}
+
+.delivery a{
+  grid-area:link;
+  color:#ccc;
+  word-break:break-all;
+  font-size:12px;
+}
+
+.delivery button{
+  width:100%;
+  max-width:none;
+  margin:0;
+}
+
+.delivery button:nth-of-type(1){grid-area:edit}
+.delivery button:nth-of-type(2){grid-area:copy}
+.delivery button:nth-of-type(3){grid-area:ipad}
+.delivery button:nth-of-type(4){grid-area:download}
+.delivery button:nth-of-type(5){grid-area:delete}
 
 /* REDES SOCIALES */
 
@@ -364,23 +422,28 @@ input[type=file]{padding:12px}
 
 @media(max-width:650px){
   .app{display:block}
+
   .sidebar{
     min-height:auto;
     padding:15px 14px 10px;
     border-right:0;
     border-bottom:1px solid var(--border);
   }
+
   .brand{padding:5px 5px 15px}
   .brand h1{font-size:20px}
   .nav-label{display:none}
+
   .sidebar-bottom{display:block;margin-top:10px;padding-top:8px}
   .sidebar-note{display:none}
+
   .nav-list{
     display:flex;
     gap:6px;
     overflow-x:auto;
     padding-bottom:4px;
   }
+
   .nav-button{
     flex:0 0 auto;
     width:auto;
@@ -388,25 +451,44 @@ input[type=file]{padding:12px}
     font-size:11px;
     white-space:nowrap;
   }
+
   .nav-icon{width:auto}
   .main{padding:24px 4%}
   .topbar{margin-bottom:22px}
   .topbar h2{font-size:19px}
   .topbar-brand{display:none}
+
   .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .stat-card{padding:16px}
   .stat-number{font-size:27px}
   .panel{padding:18px}
   .quick-actions{grid-template-columns:1fr 1fr}
+
   .history-toolbar{grid-template-columns:1fr}
   .history-toolbar input{width:100%}
   .history-toolbar button{width:100%;margin-top:0}
-  .delivery-preview{width:145px;height:100px}
+
+  .delivery{
+    grid-template-columns:115px minmax(0,1fr);
+    gap:7px 12px;
+    padding:17px 0;
+  }
+
+  .delivery-preview{height:110px}
+  .delivery strong{font-size:13px}
+  .delivery button{padding:12px}
 }
 
 @media(max-width:380px){
   .quick-actions{grid-template-columns:1fr}
   .stats-grid{grid-template-columns:1fr 1fr}
+
+  .delivery{
+    grid-template-columns:95px minmax(0,1fr);
+    gap:6px 9px;
+  }
+
+  .delivery-preview{height:95px}
 }
 </style>
 </head>
