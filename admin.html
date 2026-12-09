@@ -10,116 +10,93 @@
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:#101010;
-  color:#f5f5f5;
-  font-family:Arial,sans-serif;
-  min-height:100vh;
+  margin:0;background:#101010;color:#f5f5f5;
+  font-family:Arial,sans-serif;min-height:100vh
 }
-.container{
-  width:min(650px,92%);
-  margin:50px auto;
-}
-h1{
-  text-align:center;
-  letter-spacing:5px;
-  font-size:27px;
-  margin-bottom:8px;
-}
+.container{width:min(850px,92%);margin:40px auto}
+h1{text-align:center;letter-spacing:5px;font-size:27px}
 .subtitle{
-  text-align:center;
-  color:#999;
-  letter-spacing:3px;
-  font-size:11px;
-  margin-bottom:40px;
+  text-align:center;color:#999;letter-spacing:3px;
+  font-size:11px;margin-bottom:35px
 }
 .panel{
-  background:#191919;
-  border:1px solid #333;
-  border-radius:12px;
-  padding:25px;
-  margin-bottom:20px;
+  background:#191919;border:1px solid #333;
+  border-radius:12px;padding:24px;margin-bottom:20px
 }
-h2{
-  font-size:18px;
-  font-weight:500;
-  margin-top:0;
-}
+h2{font-size:18px;font-weight:500;margin-top:0}
 input{
-  width:100%;
-  padding:14px;
-  margin:9px 0;
-  background:#101010;
-  border:1px solid #444;
-  border-radius:6px;
-  color:white;
+  width:100%;padding:14px;margin:9px 0;
+  background:#101010;border:1px solid #444;
+  border-radius:6px;color:white
 }
 input[type=file]{padding:12px}
 button{
-  width:100%;
-  padding:14px;
-  margin-top:12px;
-  border:0;
-  border-radius:6px;
-  background:#eee;
-  color:#111;
-  font-weight:bold;
-  cursor:pointer;
+  width:100%;padding:14px;margin-top:12px;
+  border:0;border-radius:6px;background:#eee;
+  color:#111;font-weight:bold;cursor:pointer
 }
 button:disabled{opacity:.5;cursor:wait}
 .secondary{
-  background:#292929;
-  color:white;
-  border:1px solid #444;
+  background:#292929;color:white;border:1px solid #444
 }
-#status{
-  color:#bbb;
-  font-size:14px;
-  line-height:1.5;
-  margin-top:15px;
-  white-space:pre-wrap;
+#loginStatus,#status{
+  color:#bbb;font-size:14px;line-height:1.5;
+  margin-top:15px;white-space:pre-wrap
 }
 #dashboard,#result{display:none}
-#result{
-  text-align:center;
-  margin-top:20px;
-}
-#result a{color:#ddd;word-break:break-all}
+#result{text-align:center;margin-top:20px}
+#deliveryLink{color:#ddd;word-break:break-all}
 #qr{
-  display:block;
-  width:200px;
-  height:200px;
-  background:white;
-  padding:8px;
-  margin:20px auto;
+  display:block;width:200px;height:200px;
+  background:white;padding:8px;margin:20px auto
 }
 .small{color:#888;font-size:12px}
+.tabs{display:flex;gap:10px;margin-bottom:18px}
+.tabs button{margin:0}
+.tabs button.active{background:#eee;color:#111}
+.tabContent{display:none}
+.tabContent.active{display:block}
+.delivery{
+  border-top:1px solid #333;padding:16px 0;
+  display:flex;flex-direction:column;gap:8px
+}
+.delivery:first-child{border-top:0}
+.delivery a{color:#ddd;word-break:break-all;font-size:13px}
+.delivery .date{color:#888;font-size:12px}
+.delivery button{max-width:180px;margin-top:4px}
 </style>
 </head>
 
 <body>
 <div class="container">
 
-  <h1>FI FOTOGRAFIA</h1>
-  <div class="subtitle">CAPTURANDO MOMENTOS</div>
+<h1>FI FOTOGRAFIA</h1>
+<div class="subtitle">CAPTURANDO MOMENTOS</div>
 
-  <section class="panel" id="loginPanel">
-    <h2>Acceso de administrador</h2>
-    <input id="email" type="email" placeholder="Correo electrónico">
-    <input id="password" type="password" placeholder="Contraseña">
-    <button id="loginButton">Iniciar sesión</button>
-    <div id="loginStatus"></div>
-  </section>
+<section class="panel" id="loginPanel">
+  <h2>Acceso de administrador</h2>
+  <input id="email" type="email" placeholder="Correo electrónico">
+  <input id="password" type="password" placeholder="Contraseña">
+  <button id="loginButton">Iniciar sesión</button>
+  <div id="loginStatus"></div>
+</section>
 
-  <section id="dashboard">
+<section id="dashboard">
+
+  <div class="tabs">
+    <button id="newTab" class="active">Nueva entrega</button>
+    <button id="historyTab" class="secondary">Historial</button>
+  </div>
+
+  <div class="tabContent active" id="newSection">
     <div class="panel">
-      <h2>Panel de administración</h2>
-      <p class="small">Selecciona la fotografía que deseas entregar.</p>
+      <h2>Nueva entrega</h2>
+      <p class="small">Ingresa el nombre del cliente y selecciona su fotografía.</p>
 
+      <input id="clientName" type="text" placeholder="Nombre del cliente">
       <input id="photoFile" type="file" accept="image/*">
 
       <button id="uploadButton">Subir fotografía y generar entrega</button>
-
       <div id="status"></div>
     </div>
 
@@ -127,15 +104,23 @@ button:disabled{opacity:.5;cursor:wait}
       <h2>Entrega creada correctamente</h2>
       <p class="small">Enlace individual del cliente:</p>
       <p><a id="deliveryLink" target="_blank" rel="noopener"></a></p>
-
       <img id="qr" alt="Código QR de la entrega">
-
       <button id="copyButton">Copiar enlace</button>
       <button class="secondary" id="newButton">Nueva entrega</button>
     </div>
+  </div>
 
-    <button class="secondary" id="logoutButton">Cerrar sesión</button>
-  </section>
+  <div class="tabContent" id="historySection">
+    <div class="panel">
+      <h2>Historial de entregas</h2>
+      <p class="small">Aquí aparecerán las fotografías que hayas registrado.</p>
+      <button id="refreshButton" class="secondary">Actualizar historial</button>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+  <button class="secondary" id="logoutButton">Cerrar sesión</button>
+</section>
 
 </div>
 
@@ -149,16 +134,16 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_XFw-l4YugKR2weZQHzLYuw_dgmNBy6O";
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const supabase = createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const loginPanel = document.getElementById("loginPanel");
-const dashboard = document.getElementById("dashboard");
-const loginStatus = document.getElementById("loginStatus");
-const status = document.getElementById("status");
-const result = document.getElementById("result");
+const loginPanel=document.getElementById("loginPanel");
+const dashboard=document.getElementById("dashboard");
+const loginStatus=document.getElementById("loginStatus");
+const status=document.getElementById("status");
+const result=document.getElementById("result");
 
 async function verifyAdmin(){
-  const {data:{session}} = await supabase.auth.getSession();
+  const {data:{session}}=await supabase.auth.getSession();
 
   if(!session){
     loginPanel.style.display="block";
@@ -166,7 +151,7 @@ async function verifyAdmin(){
     return false;
   }
 
-  const {data,error} = await supabase
+  const {data,error}=await supabase
     .from("administradores")
     .select("user_id")
     .eq("user_id",session.user.id)
@@ -174,8 +159,7 @@ async function verifyAdmin(){
 
   if(error || !data){
     await supabase.auth.signOut();
-    loginStatus.textContent =
-      "Esta cuenta no tiene autorización de administrador.";
+    loginStatus.textContent="Esta cuenta no tiene autorización de administrador.";
     return false;
   }
 
@@ -184,32 +168,99 @@ async function verifyAdmin(){
   return true;
 }
 
+function makeClientLink(token){
+  const url=new URL("./",window.location.href);
+  url.searchParams.set("foto",token);
+  return url.toString();
+}
+
+async function loadHistory(){
+  const list=document.getElementById("historyList");
+  list.textContent="Cargando historial...";
+
+  const authorized=await verifyAdmin();
+  if(!authorized)return;
+
+  const {data,error}=await supabase
+    .from("entregas")
+    .select("token,nombre_cliente,created_at")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    list.textContent="No se pudo cargar el historial: "+error.message;
+    return;
+  }
+
+  list.replaceChildren();
+
+  if(!data || data.length===0){
+    list.textContent="Todavía no hay entregas registradas.";
+    return;
+  }
+
+  data.forEach(item=>{
+    const card=document.createElement("div");
+    card.className="delivery";
+
+    const name=document.createElement("strong");
+    name.textContent=item.nombre_cliente || "Sin nombre registrado";
+
+    const date=document.createElement("span");
+    date.className="date";
+    date.textContent=item.created_at
+      ? new Date(item.created_at).toLocaleString("es-MX")
+      : "Fecha no disponible";
+
+    const link=document.createElement("a");
+    const clientUrl=makeClientLink(item.token);
+    link.href=clientUrl;
+    link.textContent="Abrir entrega";
+    link.target="_blank";
+    link.rel="noopener";
+
+    const copy=document.createElement("button");
+    copy.className="secondary";
+    copy.textContent="Copiar enlace";
+    copy.addEventListener("click",async()=>{
+      try{
+        await navigator.clipboard.writeText(clientUrl);
+        copy.textContent="¡Enlace copiado!";
+      }catch{
+        copy.textContent="No se pudo copiar";
+      }
+    });
+
+    card.append(name,date,link,copy);
+    list.appendChild(card);
+  });
+}
+
 document.getElementById("loginButton").addEventListener("click",async()=>{
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
 
   loginStatus.textContent="Verificando acceso...";
 
-  const {error} = await supabase.auth.signInWithPassword({
-    email,
-    password
-  });
+  const {error}=await supabase.auth.signInWithPassword({email,password});
 
   if(error){
     loginStatus.textContent="No se pudo iniciar sesión: "+error.message;
     return;
   }
 
-  const authorized = await verifyAdmin();
-
-  if(authorized){
-    loginStatus.textContent="";
-  }
+  const authorized=await verifyAdmin();
+  if(authorized)loginStatus.textContent="";
 });
 
 document.getElementById("uploadButton").addEventListener("click",async()=>{
-  const button = document.getElementById("uploadButton");
-  const file = document.getElementById("photoFile").files[0];
+  const button=document.getElementById("uploadButton");
+  const file=document.getElementById("photoFile").files[0];
+  const clientName=document.getElementById("clientName").value.trim();
+
+  if(!clientName){
+    status.textContent="Escribe el nombre del cliente.";
+    return;
+  }
 
   if(!file){
     status.textContent="Primero selecciona una fotografía.";
@@ -225,24 +276,21 @@ document.getElementById("uploadButton").addEventListener("click",async()=>{
   status.textContent="Subiendo fotografía...";
 
   try{
-    const authorized = await verifyAdmin();
+    const authorized=await verifyAdmin();
+    if(!authorized)throw new Error("Tu sesión no está autorizada.");
 
-    if(!authorized){
-      throw new Error("Tu sesión no está autorizada.");
-    }
-
-    const extension = file.name.includes(".")
+    const extension=file.name.includes(".")
       ? file.name.split(".").pop().toLowerCase()
       : "jpg";
 
-    const safeName = file.name
+    const safeName=file.name
       .replace(/\.[^/.]+$/,"")
       .replace(/[^a-zA-Z0-9_-]/g,"_");
 
-    const storagePath =
+    const storagePath=
       "entregas/"+crypto.randomUUID()+"-"+safeName+"."+extension;
 
-    const {error:uploadError} = await supabase.storage
+    const {error:uploadError}=await supabase.storage
       .from("fotografias")
       .upload(storagePath,file,{
         cacheControl:"3600",
@@ -250,28 +298,27 @@ document.getElementById("uploadButton").addEventListener("click",async()=>{
         upsert:false
       });
 
-    if(uploadError) throw uploadError;
+    if(uploadError)throw uploadError;
 
     status.textContent="Registrando entrega...";
 
-    const {data:delivery,error:insertError} = await supabase
+    const {data:delivery,error:insertError}=await supabase
       .from("entregas")
-      .insert({storage_path:storagePath})
+      .insert({
+        storage_path:storagePath,
+        nombre_cliente:clientName
+      })
       .select("token")
       .single();
 
-    if(insertError) throw insertError;
+    if(insertError)throw insertError;
 
-    const baseUrl = new URL("./",window.location.href);
-    const clientUrl = new URL(baseUrl);
-    clientUrl.searchParams.set("foto",delivery.token);
-
-    const link = clientUrl.toString();
+    const link=makeClientLink(delivery.token);
 
     document.getElementById("deliveryLink").href=link;
     document.getElementById("deliveryLink").textContent=link;
 
-    document.getElementById("qr").src =
+    document.getElementById("qr").src=
       "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+
       encodeURIComponent(link);
 
@@ -292,15 +339,33 @@ document.getElementById("copyButton").addEventListener("click",async()=>{
     await navigator.clipboard.writeText(link);
     status.textContent="Enlace copiado correctamente.";
   }catch{
-    status.textContent="No se pudo copiar automáticamente. Selecciona el enlace y cópialo.";
+    status.textContent="No se pudo copiar automáticamente.";
   }
 });
 
 document.getElementById("newButton").addEventListener("click",()=>{
   document.getElementById("photoFile").value="";
+  document.getElementById("clientName").value="";
   result.style.display="none";
   status.textContent="";
 });
+
+document.getElementById("newTab").addEventListener("click",()=>{
+  document.getElementById("newTab").classList.add("active");
+  document.getElementById("historyTab").classList.remove("active");
+  document.getElementById("newSection").classList.add("active");
+  document.getElementById("historySection").classList.remove("active");
+});
+
+document.getElementById("historyTab").addEventListener("click",async()=>{
+  document.getElementById("historyTab").classList.add("active");
+  document.getElementById("newTab").classList.remove("active");
+  document.getElementById("historySection").classList.add("active");
+  document.getElementById("newSection").classList.remove("active");
+  await loadHistory();
+});
+
+document.getElementById("refreshButton").addEventListener("click",loadHistory);
 
 document.getElementById("logoutButton").addEventListener("click",async()=>{
   await supabase.auth.signOut();
@@ -309,7 +374,7 @@ document.getElementById("logoutButton").addEventListener("click",async()=>{
   loginStatus.textContent="Sesión cerrada.";
 });
 
-supabase.auth.onAuthStateChange((event)=>{
+supabase.auth.onAuthStateChange(event=>{
   if(event==="SIGNED_OUT"){
     dashboard.style.display="none";
     loginPanel.style.display="block";
