@@ -196,10 +196,12 @@ function makeClientLink(token){
 
 /* ENVIAR ENTREGA AL IPAD */
 
-async function sendToIPad(clientUrl,clientName,button){
+async function sendToIPad(clientUrl,clientName,button=null){
 
-  button.disabled=true;
-  button.textContent="Enviando al iPad...";
+  if(button){
+    button.disabled=true;
+    button.textContent="Enviando al iPad...";
+  }
 
   try{
 
@@ -214,16 +216,28 @@ async function sendToIPad(clientUrl,clientName,button){
 
     if(error)throw error;
 
-    button.textContent="¡Enviado al iPad!";
+    if(button){
+      button.textContent="¡Enviado al iPad!";
+    }
+
+    return true;
 
   }catch(error){
 
-    alert("No se pudo enviar al iPad: "+error.message);
-    button.textContent="Mostrar en iPad";
+    if(button){
+      alert("No se pudo enviar al iPad: "+error.message);
+      button.textContent="Mostrar en iPad";
+    }else{
+      status.textContent="Entrega creada, pero no se pudo enviar al iPad: "+error.message;
+    }
+
+    return false;
 
   }finally{
 
-    button.disabled=false;
+    if(button){
+      button.disabled=false;
+    }
 
   }
 }
@@ -521,7 +535,18 @@ document.getElementById("uploadButton").addEventListener("click",async()=>{
       encodeURIComponent(link);
 
     result.style.display="block";
-    status.textContent="Fotografía subida y entrega registrada correctamente.";
+
+    status.textContent="Entrega creada. Enviando al iPad...";
+
+    /* ENVÍO AUTOMÁTICO AL IPAD */
+
+    const enviado=await sendToIPad(link,clientName);
+
+    if(enviado){
+      status.textContent="¡Entrega creada y enviada al iPad correctamente!";
+    }else{
+      status.textContent="Entrega creada correctamente, pero no se pudo enviar al iPad. Puedes intentarlo desde el Historial.";
+    }
 
   }catch(error){
 
