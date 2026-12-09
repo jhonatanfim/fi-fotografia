@@ -42,6 +42,9 @@ button:disabled{opacity:.5;cursor:wait}
 .ipad-button{
   background:#eee;color:#111;border:1px solid #aaa
 }
+.clear-button{
+  background:#292929;color:#fff;border:1px solid #777
+}
 #loginStatus,#status{
   color:#bbb;font-size:14px;line-height:1.5;
   margin-top:15px;white-space:pre-wrap
@@ -121,6 +124,10 @@ button:disabled{opacity:.5;cursor:wait}
       <div id="historyList"></div>
     </div>
   </div>
+
+  <button class="clear-button" id="clearIPadButton">
+    Limpiar pantalla del iPad
+  </button>
 
   <button class="secondary" id="logoutButton">Cerrar sesión</button>
 </section>
@@ -611,6 +618,55 @@ document.getElementById("historyTab").addEventListener("click",async()=>{
 });
 
 document.getElementById("refreshButton").addEventListener("click",loadHistory);
+
+/* LIMPIAR PANTALLA DEL IPAD */
+
+document.getElementById("clearIPadButton").addEventListener("click",async()=>{
+
+  const button=document.getElementById("clearIPadButton");
+
+  const confirmar=confirm(
+    "¿Deseas limpiar la pantalla del iPad? Esto no eliminará ninguna fotografía ni entrega."
+  );
+
+  if(!confirmar)return;
+
+  button.disabled=true;
+  button.textContent="Limpiando pantalla...";
+
+  try{
+
+    const authorized=await verifyAdmin();
+
+    if(!authorized){
+      throw new Error("Tu sesión no está autorizada.");
+    }
+
+    const {error}=await photoQrDb
+      .from("qr_display")
+      .update({
+        qr_url:null,
+        client_name:null,
+        updated_at:new Date().toISOString()
+      })
+      .eq("id","current");
+
+    if(error)throw error;
+
+    button.textContent="¡Pantalla del iPad limpia!";
+
+  }catch(error){
+
+    alert("No se pudo limpiar el iPad: "+error.message);
+    button.textContent="Limpiar pantalla del iPad";
+
+  }finally{
+
+    button.disabled=false;
+
+  }
+
+});
 
 /* CERRAR SESIÓN */
 
