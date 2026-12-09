@@ -98,6 +98,12 @@ button:disabled{
   border:1px solid #777;
 }
 
+.delete-button{
+  background:#401d1d;
+  color:#fff;
+  border:1px solid #814040;
+}
+
 #loginStatus,#status{
   color:#bbb;
   font-size:14px;
@@ -150,7 +156,7 @@ button:disabled{
 
 .delivery{
   border-top:1px solid #333;
-  padding:16px 0;
+  padding:17px 0;
   display:flex;
   flex-direction:column;
   gap:8px;
@@ -169,8 +175,13 @@ button:disabled{
   font-size:12px;
 }
 
+.delivery .client-count{
+  color:#aaa;
+  font-size:12px;
+}
+
 .delivery button{
-  max-width:220px;
+  max-width:240px;
   margin-top:4px;
 }
 
@@ -445,6 +456,38 @@ async function sendToIPad(clientUrl,clientName,button=null){
   }
 }
 
+/* NORMALIZAR TEXTO PARA BUSQUEDA */
+
+function normalizeText(text){
+
+  return String(text || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase()
+    .trim();
+
+}
+
+/* CONTAR ENTREGAS POR CLIENTE */
+
+function getClientCounts(){
+
+  const counts={};
+
+  historyData.forEach(item=>{
+
+    const name=normalizeText(
+      item.nombre_cliente || "Sin nombre registrado"
+    );
+
+    counts[name]=(counts[name] || 0)+1;
+
+  });
+
+  return counts;
+
+}
+
 /* CARGAR HISTORIAL DESDE SUPABASE */
 
 async function loadHistory(){
@@ -459,7 +502,7 @@ async function loadHistory(){
 
   const {data,error}=await supabase
     .from("entregas")
-    .select("token,nombre_cliente,created_at")
+    .select("token,nombre_cliente,created_at,storage_path")
     .order("created_at",{ascending:false});
 
   if(error){
@@ -473,18 +516,6 @@ async function loadHistory(){
   historyData=data || [];
 
   renderHistory();
-
-}
-
-/* NORMALIZAR TEXTO PARA BUSQUEDA */
-
-function normalizeText(text){
-
-  return String(text || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"")
-    .toLowerCase()
-    .trim();
 
 }
 
@@ -526,6 +557,8 @@ function renderHistory(){
     return;
   }
 
+  const clientCounts=getClientCounts();
+
   filtered.forEach(item=>{
 
     const card=document.createElement("div");
@@ -539,6 +572,21 @@ function renderHistory(){
     name.textContent=
       item.nombre_cliente || "Sin nombre registrado";
 
+    /* CONTADOR DE ENTREGAS */
+
+    const count=document.createElement("span");
+
+    count.className="client-count";
+
+    const clientKey=normalizeText(
+      item.nombre_cliente || "Sin nombre registrado"
+    );
+
+    const total=clientCounts[clientKey] || 1;
+
+    count.textContent=
+      total+" "+(total===1 ? "entrega registrada" : "entregas registradas");
+
     /* FECHA */
 
     const date=document.createElement("span");
@@ -549,14 +597,14 @@ function renderHistory(){
       ? new Date(item.created_at).toLocaleString("es-MX")
       : "Fecha no disponible";
 
-    /* ENLACE */
+    /* ENLACE PARA REABRIR ENTREGA */
 
     const link=document.createElement("a");
 
     const clientUrl=makeClientLink(item.token);
 
     link.href=clientUrl;
-    link.textContent="Abrir entrega";
+    link.textContent="Abrir entrega del cliente";
     link.target="_blank";
     link.rel="noopener";
 
@@ -637,28 +685,23 @@ function renderHistory(){
         const ctx=canvas.getContext("2d");
 
         ctx.fillStyle="#101010";
-
         ctx.fillRect(0,0,1080,1350);
 
         ctx.strokeStyle="#777";
         ctx.lineWidth=2;
-
         ctx.strokeRect(55,55,970,1240);
 
         ctx.textAlign="center";
 
         ctx.fillStyle="#ffffff";
         ctx.font="bold 58px Arial";
-
         ctx.fillText("FI FOTOGRAFIA",540,190);
 
         ctx.fillStyle="#999999";
         ctx.font="22px Arial";
-
         ctx.fillText("CAPTURANDO MOMENTOS",540,235);
 
         ctx.strokeStyle="#555555";
-
         ctx.beginPath();
         ctx.moveTo(230,285);
         ctx.lineTo(850,285);
@@ -666,47 +709,37 @@ function renderHistory(){
 
         ctx.fillStyle="#ffffff";
         ctx.font="30px Arial";
-
         ctx.fillText("UNA ENTREGA ESPECIAL PARA",540,365);
 
         let client=item.nombre_cliente || "Cliente";
-
         let fontSize=42;
 
         ctx.font="bold "+fontSize+"px Arial";
 
         while(ctx.measureText(client).width>850 && fontSize>24){
-
           fontSize-=2;
-
           ctx.font="bold "+fontSize+"px Arial";
-
         }
 
         ctx.fillText(client,540,430);
 
         ctx.fillStyle="#ffffff";
-
         ctx.fillRect(240,490,600,600);
 
         ctx.drawImage(qrImage,270,520,540,540);
 
         ctx.fillStyle="#ffffff";
         ctx.font="28px Arial";
-
         ctx.fillText("ESCANEA PARA VER TU FOTOGRAFÍA",540,1170);
 
         ctx.fillStyle="#999999";
         ctx.font="22px Arial";
-
         ctx.fillText("Abre tu enlace y descarga tu recuerdo",540,1215);
 
         canvas.toBlob(blob=>{
 
           if(!blob){
-
             alert("No se pudo crear la tarjeta.");
-
             return;
           }
 
@@ -734,8 +767,91 @@ function renderHistory(){
       }finally{
 
         downloadQR.disabled=false;
-
         downloadQR.textContent="Descargar tarjeta FI";
+
+      }
+
+    });
+
+    /* ELIMINAR ENTREGA Y FOTOGRAFÍA */
+
+    const deleteButton=document.createElement("button");
+
+    deleteButton.className="delete-button";
+    deleteButton.textContent="Eliminar entrega";
+
+    deleteButton.addEventListener("click",async()=>{
+
+      const clientName=item.nombre_cliente || "Cliente";
+
+      const confirmar=confirm(
+        "¿Deseas eliminar definitivamente esta entrega de "+
+        clientName+"?\n\n"+
+        "También se eliminará su fotografía de Supabase.\n\n"+
+        "Esta acción no se puede deshacer."
+      );
+
+      if(!confirmar)return;
+
+      deleteButton.disabled=true;
+      deleteButton.textContent="Eliminando fotografía...";
+
+      try{
+
+        const authorized=await verifyAdmin();
+
+        if(!authorized){
+          throw new Error("Tu sesión no está autorizada.");
+        }
+
+        if(!item.storage_path){
+          throw new Error(
+            "No se encontró la ruta de la fotografía. No se eliminó el registro."
+          );
+        }
+
+        /* PRIMERO ELIMINAR ARCHIVO */
+
+        const {error:storageError}=await supabase.storage
+          .from("fotografias")
+          .remove([item.storage_path]);
+
+        if(storageError){
+          throw new Error(
+            "No se pudo eliminar la fotografía. El registro se conservó. "+
+            storageError.message
+          );
+        }
+
+        deleteButton.textContent="Eliminando registro...";
+
+        /* DESPUÉS ELIMINAR REGISTRO */
+
+        const {error:deleteError}=await supabase
+          .from("entregas")
+          .delete()
+          .eq("token",item.token);
+
+        if(deleteError){
+
+          throw new Error(
+            "La fotografía fue eliminada, pero no se pudo borrar el registro. "+
+            "Actualiza el historial y revisa esta entrega. "+
+            deleteError.message
+          );
+
+        }
+
+        alert("La entrega de "+clientName+" fue eliminada correctamente.");
+
+        await loadHistory();
+
+      }catch(error){
+
+        alert("No se pudo completar la eliminación:\n\n"+error.message);
+
+        deleteButton.disabled=false;
+        deleteButton.textContent="Eliminar entrega";
 
       }
 
@@ -743,11 +859,13 @@ function renderHistory(){
 
     card.append(
       name,
+      count,
       date,
       link,
       copy,
       showIPad,
-      downloadQR
+      downloadQR,
+      deleteButton
     );
 
     historyList.appendChild(card);
@@ -806,23 +924,17 @@ document.getElementById("uploadButton").addEventListener("click",async()=>{
   const clientName=document.getElementById("clientName").value.trim();
 
   if(!clientName){
-
     status.textContent="Escribe el nombre del cliente.";
-
     return;
   }
 
   if(!file){
-
     status.textContent="Primero selecciona una fotografía.";
-
     return;
   }
 
   if(!file.type.startsWith("image/")){
-
     status.textContent="Selecciona un archivo de imagen válido.";
-
     return;
   }
 
@@ -875,7 +987,6 @@ document.getElementById("uploadButton").addEventListener("click",async()=>{
     const link=makeClientLink(delivery.token);
 
     document.getElementById("deliveryLink").href=link;
-
     document.getElementById("deliveryLink").textContent=link;
 
     document.getElementById("qr").src=
@@ -885,8 +996,6 @@ document.getElementById("uploadButton").addEventListener("click",async()=>{
     result.style.display="block";
 
     status.textContent="Entrega creada. Enviando al iPad...";
-
-    /* ENVÍO AUTOMÁTICO AL IPAD */
 
     const enviado=await sendToIPad(link,clientName);
 
@@ -995,7 +1104,6 @@ document.getElementById("clearIPadButton").addEventListener("click",async()=>{
   if(!confirmar)return;
 
   button.disabled=true;
-
   button.textContent="Limpiando pantalla...";
 
   try{
