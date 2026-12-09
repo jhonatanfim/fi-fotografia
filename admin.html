@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -297,6 +296,34 @@ input[type=file]{padding:12px}
 .delivery .date,.delivery .client-count{color:#888;font-size:11px}
 .delivery button{max-width:240px;margin-top:4px}
 
+/* VISTA PREVIA DE FOTOGRAFÍAS */
+
+.delivery-preview{
+  width:170px;
+  height:115px;
+  background:#111;
+  border:1px solid #383838;
+  border-radius:8px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#888;
+  font-size:11px;
+}
+
+.delivery-preview img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.delivery-preview.no-preview{
+  background:#202020;
+  color:#888;
+}
+
 /* REDES SOCIALES */
 
 .social-field{margin-top:20px}
@@ -374,6 +401,7 @@ input[type=file]{padding:12px}
   .history-toolbar{grid-template-columns:1fr}
   .history-toolbar input{width:100%}
   .history-toolbar button{width:100%;margin-top:0}
+  .delivery-preview{width:145px;height:100px}
 }
 
 @media(max-width:380px){
@@ -691,13 +719,14 @@ function updateSocialPreview(){
   const facebook=facebookInput.value.trim();
   const whatsapp=whatsappInput.value.replace(/\D/g,"");
 
-  const previewInstagram=document.getElementById("previewInstagram");
-  const previewFacebook=document.getElementById("previewFacebook");
-  const previewWhatsapp=document.getElementById("previewWhatsapp");
+  document.getElementById("previewInstagram").href=
+    instagram.startsWith("https://")?instagram:"#";
 
-  previewInstagram.href=instagram.startsWith("https://")?instagram:"#";
-  previewFacebook.href=facebook.startsWith("https://")?facebook:"#";
-  previewWhatsapp.href=whatsapp?"https://wa.me/"+whatsapp:"#";
+  document.getElementById("previewFacebook").href=
+    facebook.startsWith("https://")?facebook:"#";
+
+  document.getElementById("previewWhatsapp").href=
+    whatsapp?"https://wa.me/"+whatsapp:"#";
 }
 
 instagramInput.addEventListener("input",updateSocialPreview);
@@ -930,6 +959,27 @@ async function loadHistory(){
   }
 
   historyData=data || [];
+
+  /* GENERAR VISTAS PREVIAS CON URLS FIRMADAS */
+
+  await Promise.all(historyData.map(async item=>{
+    item.previewUrl=null;
+
+    if(!item.storage_path)return;
+
+    try{
+      const {data:preview,error:previewError}=await supabase.storage
+        .from("fotografias")
+        .createSignedUrl(item.storage_path,3600);
+
+      if(!previewError && preview?.signedUrl){
+        item.previewUrl=preview.signedUrl;
+      }
+    }catch(error){
+      console.warn("No se pudo generar la vista previa:",error);
+    }
+  }));
+
   renderHistory();
   renderDashboard();
 }
@@ -1009,6 +1059,29 @@ function renderHistory(){
   filtered.forEach(item=>{
     const card=document.createElement("div");
     card.className="delivery";
+
+    /* VISTA PREVIA DE LA FOTOGRAFÍA */
+
+    const preview=document.createElement("div");
+    preview.className="delivery-preview";
+
+    if(item.previewUrl){
+      const image=document.createElement("img");
+      image.src=item.previewUrl;
+      image.alt="Fotografía de "+(item.nombre_cliente || "cliente");
+      image.loading="lazy";
+
+      image.addEventListener("error",()=>{
+        preview.replaceChildren();
+        preview.classList.add("no-preview");
+        preview.textContent="Vista previa no disponible";
+      });
+
+      preview.appendChild(image);
+    }else{
+      preview.classList.add("no-preview");
+      preview.textContent="Vista previa no disponible";
+    }
 
     const name=document.createElement("strong");
     name.textContent=item.nombre_cliente || "Sin nombre registrado";
@@ -1238,7 +1311,19 @@ function renderHistory(){
       }
     });
 
-    card.append(name,count,date,link,editButton,copy,showIPad,downloadQR,deleteButton);
+    card.append(
+      preview,
+      name,
+      count,
+      date,
+      link,
+      editButton,
+      copy,
+      showIPad,
+      downloadQR,
+      deleteButton
+    );
+
     historyList.appendChild(card);
   });
 }
