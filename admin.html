@@ -119,8 +119,17 @@ input[type=file]{padding:12px}
 .delivery-actions{grid-area:actions;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
 .delivery-actions button{width:100%;min-width:0;max-width:none;margin:0}
 .delivery-actions button:nth-child(1),
-.delivery-actions button:nth-child(4),
-.delivery-actions button:nth-child(5){grid-column:1/-1}
+.delivery-actions button:nth-child(6){grid-column:1/-1}
+
+/* VENTANA PARA MOSTRAR Y DESCARGAR EL QR */
+.qr-modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.82);align-items:center;justify-content:center;padding:18px}
+.qr-modal.open{display:flex}
+.qr-modal-content{width:min(390px,100%);background:#181818;border:1px solid #444;border-radius:13px;padding:22px;text-align:center;box-shadow:0 15px 50px rgba(0,0,0,.5)}
+.qr-modal-content h3{margin:0 0 8px;font-size:18px;font-weight:500}
+.qr-modal-content p{color:#999;font-size:12px;line-height:1.5;margin:0 0 16px}
+.qr-modal-image{display:block;width:min(260px,100%);aspect-ratio:1;object-fit:contain;background:#fff;padding:8px;border-radius:5px;margin:0 auto 16px}
+.qr-modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.qr-modal-actions button{margin:0}
 
 /* REDES SOCIALES */
 .social-field{margin-top:20px}
@@ -297,6 +306,18 @@ input[type=file]{padding:12px}
 </div>
 </section>
 
+<div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+  <div class="qr-modal-content">
+    <h3 id="qrModalTitle">Código QR de la entrega</h3>
+    <p id="qrModalClient">Escanea este código para abrir la fotografía.</p>
+    <img class="qr-modal-image" id="qrModalImage" alt="Código QR de la entrega">
+    <div class="qr-modal-actions">
+      <button class="primary-button" id="downloadOnlyQR">Descargar QR</button>
+      <button class="secondary" id="closeQRModal">Cerrar</button>
+    </div>
+  </div>
+</div>
+
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const SUPABASE_URL="https://cufvkmvnoxlqoeygjzoq.supabase.co";
@@ -313,7 +334,41 @@ const result=document.getElementById("result");
 const historyList=document.getElementById("historyList");
 const historyCount=document.getElementById("historyCount");
 const searchHistory=document.getElementById("searchHistory");
+const qrModal=document.getElementById("qrModal");
+const qrModalImage=document.getElementById("qrModalImage");
+const qrModalClient=document.getElementById("qrModalClient");
+const downloadOnlyQR=document.getElementById("downloadOnlyQR");
+let currentQRUrl="";
+let currentQRFileName="FI-Fotografia-QR.png";
 let historyData=[];
+
+function closeQRModal(){
+  qrModal.classList.remove("open");
+  qrModalImage.removeAttribute("src");
+  currentQRUrl="";
+}
+document.getElementById("closeQRModal").addEventListener("click",closeQRModal);
+qrModal.addEventListener("click",event=>{if(event.target===qrModal)closeQRModal()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape" && qrModal.classList.contains("open"))closeQRModal()});
+downloadOnlyQR.addEventListener("click",async()=>{
+  if(!currentQRUrl)return;
+  downloadOnlyQR.disabled=true;
+  downloadOnlyQR.textContent="Preparando...";
+  try{
+    const response=await fetch(currentQRUrl);
+    if(!response.ok)throw new Error("No se pudo obtener la imagen del QR.");
+    const blob=await response.blob();
+    const objectUrl=URL.createObjectURL(blob);
+    const anchor=document.createElement("a");
+    anchor.href=objectUrl;
+    anchor.download=currentQRFileName;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(()=>URL.revokeObjectURL(objectUrl),2000);
+  }catch(error){alert("No se pudo descargar el QR: "+error.message)}
+  finally{downloadOnlyQR.disabled=false;downloadOnlyQR.textContent="Descargar QR"}
+});
 
 const viewInformation={
   home:{title:"Inicio",subtitle:"Resumen general de FI Fotografía"},
@@ -522,6 +577,18 @@ function renderHistory(){
     const showIPad=document.createElement("button");showIPad.className="ipad-button";showIPad.textContent="Mostrar en iPad";
     showIPad.addEventListener("click",()=>sendToIPad(clientUrl,item.nombre_cliente || "Cliente",showIPad));
 
+    const showQRButton=document.createElement("button");
+    showQRButton.className="secondary";
+    showQRButton.textContent="Mostrar QR";
+    showQRButton.addEventListener("click",()=>{
+      currentQRUrl="https://api.qrserver.com/v1/create-qr-code/?size=700x700&data="+encodeURIComponent(clientUrl);
+      const safeClientName=(item.nombre_cliente || "Cliente").replace(/[^a-zA-Z0-9_-]/g,"_");
+      currentQRFileName="FI-Fotografia-QR-"+safeClientName+".png";
+      qrModalImage.src=currentQRUrl;
+      qrModalClient.textContent="Código QR para: "+(item.nombre_cliente || "Cliente");
+      qrModal.classList.add("open");
+    });
+
     const downloadQR=document.createElement("button");downloadQR.className="secondary";downloadQR.textContent="Descargar tarjeta FI";
     downloadQR.addEventListener("click",async()=>{
       try{
@@ -583,7 +650,7 @@ function renderHistory(){
     /* AGRUPAR LOS BOTONES PARA CONTROLAR SU DISTRIBUCIÓN */
     const actions=document.createElement("div");
     actions.className="delivery-actions";
-    actions.append(editButton,copy,showIPad,downloadQR,deleteButton);
+    actions.append(editButton,copy,showIPad,showQRButton,downloadQR,deleteButton);
     card.append(preview,name,count,date,link,actions);
     historyList.appendChild(card);
   });
