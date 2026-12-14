@@ -704,9 +704,28 @@ document.getElementById("copyButton").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText(link);status.textContent="Enlace copiado correctamente."}
   catch{status.textContent="No se pudo copiar automáticamente."}
 });
-document.getElementById("newButton").addEventListener("click",()=>{
-  document.getElementById("photoFile").value="";document.getElementById("clientName").value="";
-  result.style.display="none";status.textContent="";
+document.getElementById("newButton").addEventListener("click",async()=>{
+  const button=document.getElementById("newButton");
+  document.getElementById("photoFile").value="";
+  document.getElementById("clientName").value="";
+  result.style.display="none";
+  status.textContent="Limpiando pantalla del iPad...";
+  button.disabled=true;
+  try{
+    const authorized=await verifyAdmin();
+    if(!authorized)throw new Error("Tu sesión no está autorizada.");
+    const {error}=await photoQrDb.from("qr_display").update({
+      qr_url:null,
+      client_name:null,
+      updated_at:new Date().toISOString()
+    }).eq("id","current");
+    if(error)throw error;
+    status.textContent="¡Nueva entrega preparada y pantalla del iPad limpia!";
+  }catch(error){
+    status.textContent="Formulario preparado, pero no se pudo limpiar el iPad: "+error.message;
+  }finally{
+    button.disabled=false;
+  }
 });
 document.getElementById("refreshButton").addEventListener("click",loadHistory);
 
